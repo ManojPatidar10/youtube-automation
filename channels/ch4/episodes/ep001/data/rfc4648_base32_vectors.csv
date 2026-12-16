@@ -1,0 +1,8 @@
+input_ascii,base32,source_url,reference
+,,https://www.rfc-editor.org/rfc/rfc4648.txt,RFC 4648 Section 10 p.12-13
+f,MY======,https://www.rfc-editor.org/rfc/rfc4648.txt,RFC 4648 Section 10 p.12-13
+fo,MZXQ====,https://www.rfc-editor.org/rfc/rfc4648.txt,RFC 4648 Section 10 p.12-13
+foo,MZXW6===,https://www.rfc-editor.org/rfc/rfc4648.txt,RFC 4648 Section 10 p.12-13
+foob,MZXW6YQ=,https://www.rfc-editor.org/rfc/rfc4648.txt,RFC 4648 Section 10 p.12-13
+fooba,MZXW6YTB,https://www.rfc-editor.org/rfc/rfc4648.txt,RFC 4648 Section 10 p.12-13
+foobar,MZXW6YTBOI======,https://www.rfc-editor.org/rfc/rfc4648.txt,RFC 4648 Section 10 p.12-13

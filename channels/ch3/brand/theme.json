@@ -1,0 +1,28 @@
+{
+  "channel": "ch3",
+  "direction": "the answer sheet",
+  "usage": "Copy the object under \"theme\" into the storyboard's meta.theme. The renderer (player/core.js) sets every key as a CSS variable, so the two muted keys work too.",
+  "theme": {
+    "ink": "#1B2440",
+    "ink-2": "#26335A",
+    "ink-3": "#3B4B7E",
+    "paper": "#FFFFFF",
+    "paper-2": "#D3E1F0",
+    "accent": "#E0394F",
+    "accent-2": "#C8102E",
+    "ok": "#17734B",
+    "muted-ink": "#AEB8D6",
+    "muted-paper": "#5A6685"
+  },
+  "scene_bg_default": "paper",
+  "avoid_bg": ["accent"],
+  "fonts": {
+    "sans": { "family": "Anek (Latin + Devanagari)", "already_in_renderer": true, "files": "02-engineering/video/fonts/anek-*.woff2", "licence": "SIL OFL 1.1" },
+    "hand": { "family": "Kalam 400/700 (Latin + Devanagari)", "already_in_renderer": false, "files": "03-channels/ch3/brand/fonts/kalam-*.woff2", "source": "npm @fontsource/kalam 5.3.1", "licence": "SIL OFL 1.1, fonts/LICENSE-kalam-OFL.txt", "use": "step labels, margin marks, ticks, one short note per scene; never body text or captions" }
+  },
+  "renderer_notes": [
+    "Keep most scenes on bg paper: the red accent is 5.0:1 on white but only 3.5:1 on the ink colour, so on ink use red for large shapes and big type only.",
+    "Avoid bg accent: studio.css hard-codes marigold-tuned muted, line and surface colours for .bg-accent (#5C4300, #E09200, #FFC24D) that clash with this palette.",
+    "Ruled-paper texture and the red margin line are not in the renderer yet; see brand.md, scene requests."
+  ]
+}

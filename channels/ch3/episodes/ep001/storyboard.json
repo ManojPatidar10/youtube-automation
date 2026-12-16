@@ -1,0 +1,795 @@
+{
+ "meta": {
+  "slug": "ch3-ep001-trig-proof-step-marks",
+  "series": "Class 10 Maths · Trigonometry",
+  "lang": "hi",
+  "fps": 30,
+  "transition": {
+   "type": "wipe",
+   "duration": 0.5
+  },
+  "theme": {
+   "ink": "#1B2440",
+   "ink-2": "#26335A",
+   "ink-3": "#3B4B7E",
+   "paper": "#FFFFFF",
+   "paper-2": "#D3E1F0",
+   "accent": "#E0394F",
+   "accent-2": "#C8102E",
+   "ok": "#17734B",
+   "muted-ink": "#AEB8D6",
+   "muted-paper": "#5A6685"
+  },
+  "burnCaptions": false,
+  "counter": false,
+  "estimated_total_seconds": 592.0,
+  "estimate_basis": "1381 narration words at 140 wpm; replace durations with clip lengths once Sarvam audio exists",
+  "custom_types_in_use": [
+   "answersheet",
+   "quote",
+   "refcard",
+   "sectiontable",
+   "slips",
+   "stripstack"
+  ],
+  "scene_types_note": "Visual Director 16 Dec 2026: answersheet, refcard, sectiontable, stripstack, quote and slips are built in the renderer (channel upgrade); the old title/flow/chart fallbacks are removed. refcard countdown is not built and is ignored."
+ },
+ "audio": {
+  "narration": "audio/narration.wav"
+ },
+ "thumbnail": {
+  "kicker": "CBSE sample papers · Class 10 Maths",
+  "lines": [
+   "Trig proof के",
+   "3 marks",
+   "*कितने टुकड़ों में?*"
+  ],
+  "art": {
+   "type": "icon",
+   "icons": [
+    "doc"
+   ]
+  },
+  "layout_note": "brand.md layout B (margin-marks strip, ink background): show the real strip ½ · ½ · ½ · ½ · 1 from SQP 2023-24 Q30, labelled with the paper and year. No logo, no seal, no fear words."
+ },
+ "scenes": [
+  {
+   "id": "s01-hook",
+   "bg": "paper",
+   "duration": 24.4,
+   "type": "answersheet",
+   "transition": {
+    "type": "cut",
+    "duration": 0
+   },
+   "heading": "तीन marks का *prove that*",
+   "given": "If cos θ + sin θ = 1,",
+   "to_prove": "prove that cos θ − sin θ = ±1",
+   "lines": [],
+   "margin_boxes": 3,
+   "margin_boxes_label": "?",
+   "kalam_note": {
+    "text": "3 marks, कितने टुकड़ों में?",
+    "at": 9.4
+   },
+   "end_card": {
+    "text": "5 official CBSE sample papers · 2 पूरे solutions",
+    "at": 14.6
+   },
+   "data_note": "Example question shown is SQP 2024-25 Q29 (claim 7); no marks are shown in this scene.",
+   "narration": "रात के दस बजे हैं, और सामने trigonometry का एक prove that question है। आखिरी line पता है, बीच के steps नहीं। तो इसके तीन marks, marking scheme में कितने टुकड़ों में बँटे हैं? पाँच official CBSE sample papers से हम दो पूरे solutions लिखकर दिखाएँगे कि scheme ये तीन marks कितने टुकड़ों में print करती है।"
+  },
+  {
+   "id": "s02-record",
+   "bg": "paper",
+   "duration": 38.6,
+   "type": "chart",
+   "chart": "bar",
+   "heading": "Trigonometry: हर sample paper में *12 / 80*",
+   "sub": "CBSE Class 10 Maths Standard sample papers, 2022-23 से 2026-27",
+   "data": [
+    {
+     "label": "2022-23",
+     "value": 12
+    },
+    {
+     "label": "2023-24",
+     "value": 12
+    },
+    {
+     "label": "2024-25",
+     "value": 12
+    },
+    {
+     "label": "2025-26",
+     "value": 12
+    },
+    {
+     "label": "2026-27",
+     "value": 12
+    }
+   ],
+   "decimals": 0,
+   "highlight": "2026-27",
+   "note": "5 sample papers · 190 questions · हर paper के Section C में 1 trig 'prove' question (3 marks; 2026-27 में option B). गिनती सिर्फ़ CBSE sample papers की।",
+   "source": "Own tagging of CBSE SQPs, cbseacademic.nic.in · data/tagged.csv (claims 5, 6, 16)",
+   "narration": "पहले, ये topic कितना बड़ा है। हमने दो हज़ार बाईस-तेईस से दो हज़ार छब्बीस-सत्ताईस तक के पाँच Maths Standard sample papers का हर question tag किया, कुल एक सौ नब्बे questions। पाँचों papers में trigonometry के ठीक बारह marks हैं, अस्सी में से। और हर paper के Section C में trigonometry का तीन marks वाला एक question है, जिसमें prove करने वाला हिस्सा होता है। एक बात साफ़ रहे: ये गिनती CBSE के sample papers की है। कोई official बात ये नहीं कहती कि असली paper भी ऐसा ही होगा।"
+  },
+  {
+   "id": "s03-changed",
+   "bg": "paper",
+   "duration": 15.0,
+   "type": "quote",
+   "heading": "2026-27 में क्या बदला? · Paper design: कोई बदलाव नहीं",
+   "quote": "There is *no change* in the question paper design and assessment pattern for the Academic Session 2026-27.",
+   "quote_source": "CBSE notification, 21-09-2026 (claim 13)",
+   "narration": "अब, इस साल क्या बदला। Paper के design में कुछ नहीं। CBSE के notification में लिखा है कि session दो हज़ार छब्बीस-सत्ताईस के लिए question paper design और assessment pattern में कोई बदलाव नहीं है।"
+  },
+  {
+   "id": "s04-structure",
+   "bg": "paper",
+   "duration": 25.7,
+   "type": "sectiontable",
+   "heading": "पाँचों sample papers का *ढाँचा*",
+   "rows": [
+    {
+     "section": "A",
+     "questions": 20,
+     "marks_each": 1,
+     "trig_marks": "2–3"
+    },
+    {
+     "section": "B",
+     "questions": 5,
+     "marks_each": 2,
+     "trig_marks": "2"
+    },
+    {
+     "section": "C",
+     "questions": 6,
+     "marks_each": 3,
+     "trig_marks": "3",
+     "highlight": true
+    },
+    {
+     "section": "D",
+     "questions": 4,
+     "marks_each": 5,
+     "trig_marks": "0 या 5"
+    },
+    {
+     "section": "E",
+     "questions": 3,
+     "marks_each": 4,
+     "trig_marks": "0 या 4"
+    }
+   ],
+   "total": "38 questions · 80 marks",
+   "row_reveal": [
+    0.0,
+    0.0,
+    6.4,
+    0.0,
+    0.0
+   ],
+   "footer": [
+    {
+     "text": "Curriculum 2026-27: Trigonometry = 12 / 80",
+     "at": 14.1
+    },
+    {
+     "text": "Syllabus: “Only simple identities to be given.”",
+     "at": 19.7
+    }
+   ],
+   "source": "SQP general instructions (claim 4); tagged.csv (claims 5, 16); Curriculum 2026-27 (claims 1, 2)",
+   "narration": "पाँचों sample papers का ढाँचा एक जैसा है: अड़तीस questions, पाँच sections, कुल अस्सी marks। Section C में छह questions हैं, हर एक तीन marks का, और trigonometry का proof यहीं आता है। Curriculum भी trigonometry वाली unit को अस्सी में से बारह marks देता है। और identities पर syllabus की line साफ़ है: only simple identities to be given।"
+  },
+  {
+   "id": "s05-two-exams",
+   "bg": "paper",
+   "duration": 25.3,
+   "type": "flow",
+   "heading": "अब दसवीं में *दो board exams*",
+   "nodes": [
+    {
+     "id": "e1",
+     "label": "पहला exam",
+     "sub": "सबके लिए ज़रूरी",
+     "icon": "doc",
+     "x": 0.25,
+     "y": 0.47,
+     "big": true
+    },
+    {
+     "id": "e2",
+     "label": "दूसरा exam",
+     "sub": "3 subjects तक improve",
+     "icon": "doc",
+     "x": 0.75,
+     "y": 0.47,
+     "big": true
+    },
+    {
+     "id": "syl",
+     "label": "वही syllabus",
+     "sub": "उस साल के पहले exam का",
+     "icon": "check",
+     "x": 0.5,
+     "y": 0.6
+    }
+   ],
+   "edges": [
+    [
+     "e1",
+     "e2"
+    ],
+    [
+     "e2",
+     "syl"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "पहला board exam सबके लिए ज़रूरी",
+     "paths": [],
+     "check": [
+      "e1"
+     ]
+    },
+    {
+     "text": "दूसरे में Science, Maths, Social Science, languages में से 3 subjects तक improve",
+     "paths": [
+      [
+       "e1",
+       "e2"
+      ]
+     ]
+    },
+    {
+     "text": "दूसरा exam उसी साल के पहले exam के syllabus पर",
+     "paths": [
+      [
+       "e2",
+       "syl"
+      ]
+     ],
+     "check": [
+      "syl"
+     ]
+    }
+   ],
+   "source": "CBSE notification 14.02.2026 (claim 14); CBSE notice 15.04.2026 (claim 15)",
+   "narration": "जो बदला है, वो exam का ढाँचा है। अब दसवीं class में दो board exams हैं, और पहला exam सबके लिए ज़रूरी है। दूसरे exam में students Science, Maths, Social Science और languages में से तीन subjects तक अपना performance सुधार सकते हैं। और दूसरा exam उसी syllabus पर होता है जो उस साल के पहले exam का है।"
+  },
+  {
+   "id": "s06-qa-question",
+   "bg": "paper",
+   "duration": 16.3,
+   "type": "refcard",
+   "transition": {
+    "type": "pushup",
+    "duration": 0.5
+   },
+   "paper": "CBSE Sample Question Paper 2024-25",
+   "subject": "Maths Standard (041)",
+   "q": "Q29 · Section C · 3 marks",
+   "text": "If cos θ + sin θ = 1, then prove that cos θ − sin θ = ±1",
+   "link": "https://www.cbseacademic.nic.in/web_material/SQP/ClassX_2024_25/MathsStandard-SQP.pdf",
+   "source": "claim 7",
+   "narration": "अब पहला पूरा solution। पहला question: दो हज़ार चौबीस-पच्चीस का sample paper, question twenty-nine, तीन marks। दिया है, cos theta plus sin theta equals one। Prove करना है, cos theta minus sin theta equals plus or minus one।"
+  },
+  {
+   "id": "s07-qa-working",
+   "bg": "paper",
+   "duration": 75.9,
+   "type": "answersheet",
+   "heading": "Working, line by line",
+   "ref": "SQP 2024-25 · Q29",
+   "lines": [
+    {
+     "text": "(cos θ + sin θ)² + (cos θ − sin θ)²",
+     "at": 0.0
+    },
+    {
+     "text": "= 2(cos²θ + sin²θ) = 2",
+     "at": 22.3
+    },
+    {
+     "text": "1² + (cos θ − sin θ)² = 2      [cos θ + sin θ = 1 रखा]",
+     "at": 35.1
+    },
+    {
+     "text": "(cos θ − sin θ)² = 1",
+     "at": 47.6
+    },
+    {
+     "text": "cos θ − sin θ = ±1      Hence proved.",
+     "at": 52.7
+    }
+   ],
+   "margin": "empty in this scene",
+   "kalam_note": {
+    "text": "θ = 0° → +1,  θ = 90° → −1  (code में check)",
+    "at": 61.7
+   },
+   "source": "Our solution, checked in code (analysis_output.txt E1)",
+   "narration": "Answer sheet पर पहली line। दोनों brackets के squares जोड़िए: cos theta plus sin theta का whole square, plus, cos theta minus sin theta का whole square। Expand करने पर बीच वाला term, two sin theta cos theta, एक में plus और दूसरे में minus आता है, तो दोनों कट जाते हैं। बचता है two into bracket, sin squared theta plus cos squared theta, bracket close। और sin squared theta plus cos squared theta one होता है, तो ये बनता है two। दूसरी line: दी हुई value रखिए। पहला bracket one है, तो उसका square भी one है। अब one plus, cos theta minus sin theta का whole square, equals two। तीसरी line: cos theta minus sin theta का whole square equals one। और चौथी line, ठीक वही जो सवाल ने माँगा: cos theta minus sin theta equals plus or minus one, hence proved। क्या दोनों signs सच में आते हैं? हाँ। Theta zero degree पर ये plus one है, और theta ninety degree पर minus one, और दोनों पर दी हुई condition भी सही बैठती है।"
+  },
+  {
+   "id": "s08-qa-marks",
+   "bg": "paper",
+   "duration": 33.0,
+   "type": "answersheet",
+   "heading": "Marking scheme में *तीन entries*",
+   "ref": "SQP 2024-25 · Q29",
+   "lines": [
+    {
+     "text": "(cos θ + sin θ)² + (cos θ − sin θ)²",
+     "at": 0
+    },
+    {
+     "text": "= 2(cos²θ + sin²θ) = 2",
+     "at": 0
+    },
+    {
+     "text": "1² + (cos θ − sin θ)² = 2      [cos θ + sin θ = 1 रखा]",
+     "at": 0
+    },
+    {
+     "text": "(cos θ − sin θ)² = 1",
+     "at": 0
+    },
+    {
+     "text": "cos θ − sin θ = ±1      Hence proved.",
+     "at": 0
+    }
+   ],
+   "lines_dimmed": true,
+   "ms_strip": {
+    "label": "Marking scheme में printed entries (इसी order में)",
+    "entries": [
+     "1½",
+     "1",
+     "½"
+    ],
+    "sum": "= 3",
+    "placement": "separate strip under the working, never beside a line",
+    "note": "कौन सी entry किस line के सामने है: verified नहीं",
+    "source": "fact pack claim 7",
+    "at": 12.0
+   },
+   "note_at": 16.3,
+   "source": "CBSE MS 2024-25 Q29 (claim 7)",
+   "narration": "अब marking scheme, यानी sample paper के साथ छपे CBSE के solutions और उनके marks। इस question के लिए scheme तीन entries print करती है, इसी order में: डेढ़ mark, एक mark, और आधा mark, जोड़ें तो तीन। PDF से हम ये पक्का नहीं पढ़ पाए कि कौन सी entry किस line के सामने है, इसलिए screen पर entries एक अलग strip में हैं। इतना साफ़ है कि तीन marks एक entry नहीं, तीन अलग entries हैं।"
+  },
+  {
+   "id": "s09-qb-question",
+   "bg": "paper",
+   "duration": 16.7,
+   "type": "refcard",
+   "transition": {
+    "type": "pushup",
+    "duration": 0.5
+   },
+   "paper": "CBSE Sample Question Paper 2023-24",
+   "subject": "Maths Standard (041)",
+   "q": "Q30 · Section C · 3 marks",
+   "text": "If 1 + sin²θ = 3 sin θ cos θ, then prove that tan θ = 1 or ½",
+   "link": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2023_24/MathsStandard-SQP.pdf",
+   "source": "claim 8",
+   "narration": "दूसरा question: दो हज़ार तेईस-चौबीस का sample paper, question thirty, ये भी तीन marks का। दिया है, one plus sin squared theta equals three sin theta cos theta। Prove करना है, tan theta equals one या one by two।"
+  },
+  {
+   "id": "s10-qb-working",
+   "bg": "paper",
+   "duration": 78.0,
+   "type": "answersheet",
+   "heading": "Working, line by line",
+   "ref": "SQP 2023-24 · Q30",
+   "lines": [
+    {
+     "text": "÷ cos²θ :  sec²θ + tan²θ = 3 tan θ",
+     "at": 0.0
+    },
+    {
+     "text": "sec²θ = 1 + tan²θ  ⇒  1 + 2tan²θ = 3 tan θ",
+     "at": 37.3
+    },
+    {
+     "text": "2tan²θ − 3 tan θ + 1 = 0",
+     "at": 48.9
+    },
+    {
+     "text": "(tan θ − 1)(2 tan θ − 1) = 0",
+     "at": 56.6
+    },
+    {
+     "text": "tan θ = 1  or  tan θ = ½      Hence proved.",
+     "at": 65.1
+    }
+   ],
+   "kalam_note": {
+    "text": "cos θ = 0 हो तो: 2 ≠ 0, इसलिए ÷ safe",
+    "at": 26.6
+   },
+   "end_note": {
+    "text": "दोनों roots original equation में: ✓ (code में check)",
+    "at": 70.3
+   },
+   "source": "Our solution, checked in code (analysis_output.txt E2)",
+   "narration": "पहली line: पूरी equation को cos squared theta से divide कीजिए। One by cos squared theta बनता है sec squared theta, sin squared theta by cos squared theta बनता है tan squared theta, और three sin theta cos theta by cos squared theta बनता है three tan theta। तो मिलता है, sec squared theta plus tan squared theta equals three tan theta। Divide करना safe है, क्योंकि cos theta zero हो तो left side two और right side zero होता है, यानी condition वहाँ सच ही नहीं। दूसरी line: identity लगाइए, sec squared theta equals one plus tan squared theta। अब equation बनती है, one plus two tan squared theta equals three tan theta। तीसरी line: सब एक तरफ़ लाइए, two tan squared theta minus three tan theta plus one equals zero। चौथी line: factorise कीजिए, bracket में tan theta minus one, into, bracket में two tan theta minus one, equals zero। तो tan theta equals one, या tan theta equals one by two। दोनों roots को हमने वापस original equation में रखकर code में check किया, और दोनों सही बैठते हैं।"
+  },
+  {
+   "id": "s11-qb-marks",
+   "bg": "paper",
+   "duration": 25.7,
+   "type": "answersheet",
+   "heading": "Marking scheme में *पाँच entries*",
+   "ref": "SQP 2023-24 · Q30",
+   "lines": [
+    {
+     "text": "÷ cos²θ :  sec²θ + tan²θ = 3 tan θ",
+     "at": 0
+    },
+    {
+     "text": "sec²θ = 1 + tan²θ  ⇒  1 + 2tan²θ = 3 tan θ",
+     "at": 0
+    },
+    {
+     "text": "2tan²θ − 3 tan θ + 1 = 0",
+     "at": 0
+    },
+    {
+     "text": "(tan θ − 1)(2 tan θ − 1) = 0",
+     "at": 0
+    },
+    {
+     "text": "tan θ = 1  or  tan θ = ½      Hence proved.",
+     "at": 0
+    }
+   ],
+   "lines_dimmed": true,
+   "ms_strip": {
+    "label": "Marking scheme में printed entries (इसी order में)",
+    "entries": [
+     "½",
+     "½",
+     "½",
+     "½",
+     "1"
+    ],
+    "sum": "= 3",
+    "placement": "separate strip under the working, never beside a line",
+    "note": "कौन सी entry किस line के सामने है: verified नहीं",
+    "source": "fact pack claim 8",
+    "at": 0.0
+   },
+   "callout": {
+    "text": "सबसे बड़ी entry: 1 (3 में से)",
+    "at": 17.1
+   },
+   "source": "CBSE MS 2023-24 Q30 (claim 8)",
+   "narration": "इस question के लिए scheme पाँच entries print करती है, इसी order में: आधा, आधा, आधा, आधा, और फिर एक, जोड़ें तो तीन। यहाँ भी हम ये नहीं कह सकते कि कौन सा आधा mark किस line के सामने है। पर एक बात दिखती है: इन पाँच entries में सबसे बड़ी entry एक mark की है, तीन में से एक।"
+  },
+  {
+   "id": "s12-current-paper",
+   "bg": "paper",
+   "duration": 30.4,
+   "type": "stripstack",
+   "heading": "तीनों papers: 3 marks, *कई entries*",
+   "intro_card": {
+    "paper": "CBSE Sample Question Paper 2026-27",
+    "q": "Q31 · Section C · 3 marks",
+    "options": [
+     "(A) एक student की simplification में error ढूँढो",
+     "(B) prove that (1/(sin x + cos x))² = sec²x / 2, given 1/(sin x − cos x) = cosec x / √2"
+    ],
+    "link": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf"
+   },
+   "strips": [
+    {
+     "label": "SQP 2026-27 Q31(B)",
+     "entries": [
+      "½",
+      "1",
+      "½",
+      "½",
+      "½"
+     ],
+     "at": 15.9,
+     "source": "claim 9"
+    },
+    {
+     "label": "SQP 2024-25 Q29",
+     "entries": [
+      "1½",
+      "1",
+      "½"
+     ],
+     "at": 22.7,
+     "source": "claim 7"
+    },
+    {
+     "label": "SQP 2023-24 Q30",
+     "entries": [
+      "½",
+      "½",
+      "½",
+      "½",
+      "1"
+     ],
+     "at": 22.7,
+     "source": "claim 8"
+    }
+   ],
+   "note": "Entries इसी order में printed; कौन सी किस line के सामने, verified नहीं। Q31(A) के step marks verified नहीं, इसलिए नहीं दिखाए।",
+   "narration": "और इस साल का, दो हज़ार छब्बीस-सत्ताईस का sample paper? वहाँ question thirty-one में दो options हैं। Option A में किसी student की simplification में गलती ढूँढनी है, और option B में फिर एक prove that है। Option B के लिए scheme की entries हैं: आधा, एक, आधा, आधा, आधा, जोड़ें तो तीन। तीनों papers में एक ही तस्वीर है: तीन marks कई अलग entries में printed हैं, एक में नहीं।"
+  },
+  {
+   "id": "s13-lost-intro",
+   "bg": "paper",
+   "duration": 16.3,
+   "type": "title",
+   "motif": null,
+   "kicker": "Marking scheme से तीन बातें",
+   "title": "Marks कहाँ रुकते हैं, *और कैसे बचाएँ*",
+   "sub": "1 scheme में लिखी है · 2 और 3 हमारी reading है, CBSE का लिखा rule नहीं",
+   "narration": "अब, marks कहाँ रुक जाते हैं, और उन्हें कैसे बचाएँ। तीन बातें। पहली बात scheme में लिखी है। दूसरी और तीसरी हमारी अपनी reading है कि marks कैसे printed हैं, ये CBSE का लिखा हुआ rule नहीं है।"
+  },
+  {
+   "id": "s14-lost-mcq",
+   "bg": "paper",
+   "duration": 26.6,
+   "type": "quote",
+   "heading": "1 · MCQ",
+   "quote": "SECTION: A (Solution of MCQs of 1 Mark each, no part marks)",
+   "quote_source": "CBSE Marking Scheme 2026-27, Maths Standard (claim 10)",
+   "margin_note": {
+    "text": "Trig in Section A: हर sample paper में 2–3 marks",
+    "at": 9.9,
+    "source": "claim 5"
+   },
+   "fix": {
+    "text": "Fix: answer निकालकर option दोबारा मिलाओ",
+    "at": 16.3
+   },
+   "narration": "पहली बात, Section A के MCQs। दो हज़ार छब्बीस-सत्ताईस की marking scheme का heading ख़ुद कहता है: one mark each, no part marks। और हर sample paper में trigonometry के दो या तीन marks Section A में हैं। तो MCQ में working के अलग marks नहीं हैं। वहाँ answer निकालने के बाद, option को एक बार दोबारा मिलाना ही आपका step है।"
+  },
+  {
+   "id": "s15-lost-skip",
+   "bg": "paper",
+   "duration": 35.6,
+   "type": "slips",
+   "heading": "2 · बीच के *steps*",
+   "left": {
+    "label": "सिर्फ़ आखिरी line",
+    "lines": [
+     "cos θ − sin θ = ±1",
+     "Hence proved."
+    ]
+   },
+   "right": {
+    "label": "हर line",
+    "lines": [
+     "(cos θ + sin θ)² + (cos θ − sin θ)²",
+     "= 2(cos²θ + sin²θ) = 2",
+     "1² + (cos θ − sin θ)² = 2   [cos θ + sin θ = 1 रखा]",
+     "(cos θ − sin θ)² = 1",
+     "cos θ − sin θ = ±1   Hence proved."
+    ]
+   },
+   "between": "SQPs में 3 marks, 3 से 5 entries में; सबसे बड़ी entry 1 (2023-24 Q30, 2026-27 Q31B)",
+   "marks_on_slips": null,
+   "illustration_note": "Our own illustration, not a real student's answer. No marks drawn on either slip.",
+   "reveal": {
+    "between": 2.1,
+    "right_tick": 27.0
+   },
+   "source": "claims 7, 8, 9; the advice is our reading",
+   "narration": "दूसरी बात, बीच के steps। जिन तीन questions को हमने देखा, उनमें तीन marks तीन से पाँच entries में बँटे हैं। दो हज़ार तेईस-चौबीस और दो हज़ार छब्बीस-सत्ताईस वाले questions में सबसे बड़ी entry भी तीन में से एक mark है। हमारी समझ ये है: अगर page पर सिर्फ़ आखिरी line हो, तो बाकी entries देने के लिए कोई working दिखती ही नहीं। इसलिए हर line लिखिए, भले वो छोटी लगे। Identity कहाँ लगाई, value कहाँ रखी, ये सब page पर दिखना चाहिए।"
+  },
+  {
+   "id": "s16-lost-finish",
+   "bg": "paper",
+   "duration": 39.9,
+   "type": "slips",
+   "heading": "3 · जो पूछा, *वही पूरा*",
+   "pairs": [
+    {
+     "left": {
+      "label": "यहाँ रुक गया",
+      "lines": [
+       "(cos θ − sin θ)² = 1"
+      ]
+     },
+     "right": {
+      "label": "पूरा",
+      "lines": [
+       "(cos θ − sin θ)² = 1",
+       "cos θ − sin θ = ±1"
+      ]
+     },
+     "ref": "SQP 2024-25 Q29 asks for ±1",
+     "at": 3.9
+    },
+    {
+     "left": {
+      "label": "एक root",
+      "lines": [
+       "tan θ = 1"
+      ]
+     },
+     "right": {
+      "label": "दोनों roots",
+      "lines": [
+       "tan θ = 1  or  tan θ = ½"
+      ]
+     },
+     "ref": "SQP 2023-24 Q30 asks for 1 or ½",
+     "at": 18.9
+    }
+   ],
+   "marks_on_slips": null,
+   "note": {
+    "text": "कौन सी entry किस line के सामने है: verified नहीं",
+    "at": 30.4
+   },
+   "illustration_note": "Our own illustration, not a real student's answer. No marks drawn on either slip.",
+   "source": "claims 7, 8 (question wording); the advice is our reading",
+   "narration": "तीसरी बात, जो पूछा है वहीं तक पूरा पहुँचिए। दो हज़ार चौबीस-पच्चीस वाला question plus or minus one माँगता है। अगर answer, cos theta minus sin theta का whole square equals one पर रुक जाए, तो सवाल का answer अभी लिखा ही नहीं गया। दो हज़ार तेईस-चौबीस वाला question tan theta equals one या one by two माँगता है, यानी दोनों roots। सिर्फ़ tan theta equals one लिखना अधूरा answer है। कौन सी entry आखिरी line की है, ये verified नहीं, पर सवाल की wording बता देती है कि answer कहाँ ख़त्म हो।"
+  },
+  {
+   "id": "s17-recap",
+   "bg": "paper",
+   "duration": 10.7,
+   "type": "flow",
+   "heading": "तीन बातें *याद रखो*",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "MCQ",
+     "sub": "option दोबारा मिलाओ",
+     "icon": "check",
+     "x": 0.2,
+     "y": 0.5
+    },
+    {
+     "id": "b",
+     "label": "Proof",
+     "sub": "हर line लिखो",
+     "icon": "doc",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "id": "c",
+     "label": "Answer",
+     "sub": "जो पूछा, वही पूरा",
+     "icon": "check",
+     "x": 0.8,
+     "y": 0.5
+    }
+   ],
+   "edges": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "c"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "MCQ: option दोबारा मिलाओ",
+     "paths": [],
+     "check": [
+      "a"
+     ]
+    },
+    {
+     "text": "Proof: हर line लिखो",
+     "paths": [
+      [
+       "a",
+       "b"
+      ]
+     ],
+     "check": [
+      "b"
+     ]
+    },
+    {
+     "text": "Answer वहीं ख़त्म, जहाँ सवाल ख़त्म",
+     "paths": [
+      [
+       "b",
+       "c"
+      ]
+     ],
+     "check": [
+      "c"
+     ]
+    }
+   ],
+   "narration": "तो तीन बातें याद रखिए। MCQ में option दोबारा मिलाइए। Proof में हर line लिखिए। और answer वहीं ख़त्म कीजिए जहाँ सवाल ख़त्म होता है।"
+  },
+  {
+   "id": "s18-try",
+   "bg": "paper",
+   "duration": 24.0,
+   "type": "refcard",
+   "paper": "CBSE Sample Question Paper 2026-27",
+   "subject": "Maths Standard (041)",
+   "q": "Q23 · Section B · 2 marks",
+   "text": "If tan θ = 1/√5, evaluate (cosec²θ − sec²θ) / (cosec²θ + sec²θ)",
+   "link": "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf",
+   "source": "claim 11",
+   "kalam_note": {
+    "text": "Pause · answer sheet पर हर line लिखो",
+    "at": 19.3
+   },
+   "countdown": null,
+   "narration": "अब एक question आप ख़ुद try कीजिए। दो हज़ार छब्बीस-सत्ताईस का sample paper, question twenty-three। दिया है, tan theta equals one by root five। निकालना है एक fraction: ऊपर cosec squared theta minus sec squared theta, और नीचे cosec squared theta plus sec squared theta। Video pause कीजिए, और answer sheet की तरह हर line लिखिए।"
+  },
+  {
+   "id": "s19-answer",
+   "bg": "paper",
+   "duration": 18.0,
+   "type": "answersheet",
+   "heading": "Answer",
+   "ref": "SQP 2026-27 · Q23",
+   "lines": [
+    {
+     "text": "tan θ = 1/√5  ⇒  cot θ = √5",
+     "at": 2.1
+    },
+    {
+     "text": "cosec²θ = 1 + cot²θ = 1 + 5 = 6",
+     "at": 4.3
+    },
+    {
+     "text": "sec²θ = 1 + tan²θ = 1 + 1/5 = 6/5",
+     "at": 6.4
+    },
+    {
+     "text": "(6 − 6/5) / (6 + 6/5) = (24/5) / (36/5) = 2/3",
+     "at": 9.4
+    }
+   ],
+   "final_box": {
+    "text": "= 2/3",
+    "tone": "ok",
+    "at": 9.4
+   },
+   "ms_strip": {
+    "label": "Marking scheme में printed entries (इसी order में)",
+    "entries": [
+     "½",
+     "½",
+     "1"
+    ],
+    "sum": "= 2",
+    "placement": "separate strip under the working, never beside a line",
+    "note": "कौन सी entry किस line के सामने है: verified नहीं",
+    "source": "fact pack claim 11",
+    "at": 11.6
+   },
+   "source": "CBSE MS 2026-27 Q23 (claim 11); value checked in code (E4)",
+   "narration": "Answer है two by three। Working: cot theta root five, तो cosec squared theta six और sec squared theta six by five; रखने पर two by three। Scheme इस question के लिए आधा, आधा और एक, ये तीन entries print करती है।"
+  },
+  {
+   "id": "s20-close",
+   "bg": "paper",
+   "duration": 15.9,
+   "type": "title",
+   "motif": null,
+   "kicker": "Sources: description में links",
+   "title": "CBSE Maths Standard sample papers + marking schemes, *2022-23 से 2026-27*",
+   "sub": "CBSE notifications 21.09.2026, 14.02.2026, 15.04.2026 · Dataset: data/tagged.csv · Independent channel, CBSE से जुड़ा नहीं · Narration: AI voice",
+   "narration": "सभी पाँच sample papers, उनकी marking schemes, CBSE के notifications और हमारा tagged dataset, सबके links description में हैं। हम CBSE से जुड़े नहीं हैं, ये एक independent channel है। और ये narration एक AI voice है।"
+  }
+ ]
+}

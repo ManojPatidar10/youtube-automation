@@ -1,0 +1,88 @@
+== 0. Cross-checks between official tables ==
+Rows compared across RSUQ3723 / LSUQ5964 / RSUQ538: 37; mismatches: 0
+
+== 1. National picture, Class 9-10 dropout (UDISE+) ==
+2024-25 dropout: boys 13.3%, girls 9.6%, total 11.5%
+Girls dropout trend: 2022-23 15.4% -> 2023-24 12.6% -> 2024-25 9.6%
+States/UTs where girls' dropout is LOWER than boys': 35 of 36
+Exceptions (girls >= boys): Lakshadweep
+
+== 2. Girls 2024-25, Class 9-10: dropout vs GER ==
+Spearman rho (GER vs dropout, 36 States/UTs): -0.17 (p=0.31)
+Lowest 5 girls' dropout, with their girls' GER:
+                      state  ger_sec_girls_2024_25  dropout_sec_girls_2024_25
+                 Chandigarh                  118.7                        1.1
+                  Jharkhand                   75.8                        2.4
+                Uttarakhand                   96.0                        3.0
+                 Puducherry                  102.2                        3.1
+Andaman and Nicobar Islands                   94.6                        3.5
+Lowest 5 girls' GER (Class 9-10), with their dropout:
+            state  ger_sec_girls_2024_25  dropout_sec_girls_2024_25
+            Bihar                   54.8                        6.8
+    Uttar Pradesh                   64.3                        5.1
+         Nagaland                   67.2                       11.2
+Jammu and Kashmir                   67.5                       12.2
+   Madhya Pradesh                   68.2                       14.6
+
+== 3. All students: GER Class 9-10 vs Class 11-12, 2024-25 (RS USQ 536) ==
+state  ger_sec_all_2024_25  ger_hs_all_2024_25  drop_9_10_to_11_12_pts
+India                 78.7                58.4                    20.3
+Largest step-downs (percentage points):
+                                   state  ger_sec_all_2024_25  ger_hs_all_2024_25  drop_9_10_to_11_12_pts
+                             West Bengal                 99.4                51.5                    47.9
+                               Meghalaya                 86.2                39.7                    46.5
+                                 Mizoram                 95.5                53.9                    41.6
+                               Karnataka                101.3                61.4                    39.9
+Dadra and Nagar Haveli and Daman and Diu                104.9                68.4                    36.5
+                                   Assam                 79.6                43.5                    36.1
+
+Girls' Class 9-12 GER above boys' (RBI/UDISE+ 2024-25): 34 of 36; exceptions: Rajasthan, Uttar Pradesh
+
+== 4. Method check: does 9-12 GER equal the mean of 9-10 and 11-12 GER? (all students) ==
+States/UTs matched: 37; mean abs error 0.16 pts; max abs error 1.00 pts (Mizoram)
+India: published 9-12 total 68.5, mean of 9-10 and 11-12 = 68.55
+Rows with error > 2 pts (exclude these from girls' estimate):
+none
+Excluded from estimate: Odisha, Tripura (identical girls' GER rows in RS USQ 538, unverified)
+
+== 4b. Derived estimate: girls' GER Class 11-12, 2024-25 (own arithmetic, approximate) ==
+state  ger_sec_girls_2024_25  ger_9to12_girls_2024_25  girls_11_12_est
+India                   80.2                     70.5             60.8
+Lowest 6 (estimate):
+            state  ger_sec_girls_2024_25  ger_9to12_girls_2024_25  girls_11_12_est
+            Bihar                   54.8                     47.6             40.4
+         Nagaland                   67.2                     54.8             42.4
+        Meghalaya                  100.1                     72.7             45.3
+Arunachal Pradesh                   72.7                     59.4             46.1
+Jammu and Kashmir                   67.5                     56.8             46.1
+            Assam                   89.7                     68.2             46.7
+
+== 5. H1 test: per capita NSDP 2023-24 (RBI/NSO) vs girls' GER Class 9-12, 2024-25 ==
+Spearman rho, 33 States/UTs: 0.67 (p=0.000)
+Spearman rho vs derived girls' 11-12 GER, 31 States/UTs: 0.64 (p=0.000)
+States doing better on girls' 9-12 GER than their income rank suggests (top 4):
+           state  pc_nsdp_2023_24_rs  ger_9to12_girls_2024_25
+Himachal Pradesh              234782                     96.5
+      Puducherry              267124                    103.5
+       Meghalaya              136948                     72.7
+          Punjab              195031                     89.0
+...and worse (bottom 4):
+            state  pc_nsdp_2023_24_rs  ger_9to12_girls_2024_25
+           Sikkim              587743                     63.7
+          Gujarat              297722                     61.4
+Arunachal Pradesh              220209                     59.4
+         Nagaland              158730                     54.8
+
+== 6. H2 test: girls' dropout change vs girls' GER change, 2022-23 -> 2024-25 (Class 9-10) ==
+Spearman rho (change in dropout vs change in GER), 36 States/UTs: -0.12 (p=0.49)
+Biggest falls in girls' dropout and what GER did:
+        state  dropout_sec_girls_2022_23  dropout_sec_girls_2024_25  ger_sec_girls_2022_23  ger_sec_girls_2024_25  d_ger
+    Jharkhand                       25.5                        2.4                   63.3                   75.8   12.5
+        Bihar                       28.8                        6.8                   67.9                   54.8  -13.1
+        Assam                       29.9                       16.7                   83.3                   89.7    6.4
+      Haryana                       13.9                        4.1                   91.1                   90.2   -0.9
+Uttar Pradesh                       14.4                        5.1                   67.2                   64.3   -2.9
+
+== 7. Side by side: Bihar vs West Bengal ==
+Bihar: girls' dropout 9-10 6.8% (boys 7.0%); girls' GER 9-10 54.8; girls' GER 9-12 47.6; all-student GER 11-12 38.1; girls' 11-12 est 40.4; per capita NSDP 2023-24 Rs 60,180
+West Bengal: girls' dropout 9-10 16.7% (boys 23.4%); girls' GER 9-10 104.8; girls' GER 9-12 80.6; all-student GER 11-12 51.5; girls' 11-12 est 56.4; per capita NSDP 2023-24 Rs 149,515

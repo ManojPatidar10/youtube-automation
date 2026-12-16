@@ -1,0 +1,43 @@
+Your authenticator app shows six digits that change every thirty seconds. How does the website know which code you see?
+
+We built one from the standards, ran it offline, and checked it against their published test values. Every step, and every mismatch, is on screen.
+
+Where could the code come from? It could be sent to your phone. Your phone could fetch it. Or your phone could work it out by itself. The specification answers this directly. It is RFC sixty-two thirty-eight, the Time-Based One-Time Password algorithm, known as T-O-T-P.
+
+Section three lists its requirements. The phone, which the RFC calls the prover, and the website, which it calls the verifier, must both know or be able to work out the current Unix time, a count of seconds we come back to in step two. And they must share the same secret. That is the answer in two lines: a shared secret and a shared clock. The requirements ask for those two things, not for a connection at the moment a code is made.
+
+The same section says the algorithm must use an older standard, H-O-T-P, from RFC forty-two twenty-six, as its building block, and that every phone must have its own unique secret. H-O-T-P makes a code from a secret and a counter. T-O-T-P adds one idea: build the counter from the clock. So here is the plan. We follow one code through four steps, using the standards' own definitions. Then we run our own code against the standards' own test tables, and show where it matched and where it did not.
+
+Step one happens once, at setup. The website shows a QR code. Inside it is a short address that starts with O-T-P auth, colon, slash, slash, T-O-T-P, and carries a secret written in Base thirty-two. The phone turns those characters back into raw bytes and stores them. The website keeps its own copy. From then on, both sides hold the same secret.
+
+Base thirty-two uses the letters A to Z and the digits two to seven, and every five bytes become eight characters. For our demonstration we use the example secret printed on the Google Authenticator wiki page that documents this address format. Decoded, its sixteen characters become ten bytes: the word Hello, an exclamation mark, then four bytes that read dead beef in hexadecimal. It is a public example, not anyone's account.
+
+Step two turns the clock into a counter. Take Unix time, the number of seconds since midnight U-T-C on the first of January, nineteen seventy. Divide it by thirty, the default step, and drop the remainder. The result, called T, counts the thirty-second steps since then. For our worked example we fixed the time at seven seconds past noon, U-T-C, on the sixteenth of December, twenty twenty-six. That gives a T of fifty-nine million, nine hundred and fourteen thousand and eighty. H-O-T-P wants the counter as eight bytes, so it is written out in hexadecimal, with leading zeros. Any device that reads the same clock lands in the same step.
+
+Step three mixes the secret with the counter, using H-MAC, defined in RFC twenty-one oh four, here built on the hash function SHA one. H-MAC is a keyed hash: the secret key goes into the hash along with the message, which here is the counter. It runs the hash twice. First the key is padded to sixty-four bytes, and every byte is combined, by exclusive or, a bit-by-bit mix, with hex three six. That block is hashed together with the counter. Then the key is combined with hex five C instead, and hashed together with the result of the first pass. For our example the output is twenty bytes, starting three D, F seven, and ending nine zero, three eight.
+
+Step four cuts twenty bytes down to six digits. RFC forty-two twenty-six calls this dynamic truncation. Look at the last byte. Its low four bits give a starting position. Here the last byte is three eight, whose low four bits make eight, so we start at byte eight, counting from zero. Read four bytes from there: E nine, B zero, D E, two five. Drop the top bit, which leaves a thirty-one-bit number. The RFC gives the reason: to avoid confusion about signed and unsigned arithmetic. Divide that number by one million and keep the remainder, which is its last six digits: one nine eight, eight eight five. That is the code. Thirty seconds later, T goes up by one, and the code becomes six seven six, eight four eight.
+
+The website does exactly the same arithmetic, with its own copy of the secret and its own clock. Because a code takes a moment to type and send, the specification lets the verifier accept the previous step as well: at most one step for network delay. And once a code has been accepted, the verifier must not accept it a second time. So, four steps: a shared secret, a clock turned into a counter, H-MAC, and truncation, with no message between phone and website while the code is made.
+
+Now the experiment. We wrote every piece in Python from the specifications, with plain integers and bytes and no cryptography library: three SHA hash functions from the NIST Secure Hash Standard, then H-MAC, Base thirty-two, H-O-T-P and T-O-T-P. The RFC's own reference code takes its H-MAC from Java's crypto library. We wanted to see every step. Even the SHA two constants are computed from prime numbers, as the standard defines them, and the first starting value came out as the one the standard prints.
+
+First, a cross-check against Python's built-in libraries. Our hash functions matched them on all three hundred and three test messages, and our H-MAC on a hundred out of a hundred. But the real test is the standards' own tables, and one of them did not match.
+
+Base thirty-two: seven of seven test vectors match. The worked example in RFC forty-two twenty-six: offset ten, and the code eight seven two, nine two one. Its Appendix D: forty values out of forty.
+
+Then the T-O-T-P table, Appendix B of RFC sixty-two thirty-eight: eighteen rows, using SHA one, SHA two fifty-six and SHA five twelve. Here is the mismatch. With the one secret the RFC's text names, the six SHA one rows matched, and all twelve others did not.
+
+The reason is a verified erratum, number twenty-eight sixty-six, on the RFC Editor's site: those rows need longer secrets, of thirty-two and sixty-four bytes. With them, all eighteen rows match: fifty-four values, counting the time, the counter and the code in each row.
+
+In total, one hundred and five published test values, and every one matched.
+
+Now the question from the start. We ran the generator with no network route at all. The connection attempt failed, and the generator still printed one nine eight, eight eight five. Node J S, using its built-in crypto, gave the same code. So did the Python library Pie O-T-P, which warned that the example secret is only eighty bits.
+
+Last, the window. Our validator accepts the current step and one step back. A code made twenty-five seconds into a step was accepted up to thirty-four seconds later, and rejected at thirty-five. Then we checked at twenty-five seconds into a step with the phone's clock set wrong. Forty seconds slow, it passed. Twenty seconds fast, it failed, because our window only looks back. That is our choice of window, not a claim about any real website.
+
+Why build it this way? Once the secret is shared, two devices that agree on the time agree on the code, with no connection between them. And thirty seconds is a trade-off the RFC names directly: a balance between security and usability. The RFC also warns that a longer step gives an attacker a longer window.
+
+Where does it fail? First, clocks. In the RFC's example, a verifier that allows two steps back tolerates about eighty-nine seconds of drift, and it may record the drift it detects. Second, the secret. The website holds the same secret as your phone, so anyone who obtains a copy can make valid codes too. Third, guessing. RFC forty-two twenty-six says the best possible attack on the function is brute force, and the chance of success grows with the number of tries and the size of the window, so servers should limit failed attempts. Codes must be at least six digits, and secrets at least one hundred and twenty-eight bits, with one hundred and sixty recommended. The wiki's example secret is eighty bits, below that minimum, and that is the size Pie O-T-P's warning named.
+
+The specifications, the erratum, our code and the raw output are all linked in the description, so you can run it yourself. The narration in this video is an AI-generated voice.

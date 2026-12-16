@@ -1,0 +1,41 @@
+Papers in dataset: 5 (2022-23, 2023-24, 2024-25, 2025-26, 2026-27); questions: 190
+
+1) Marks per unit in each paper vs curriculum unit marks
+Unit                              2022-23  2023-24  2024-25  2025-26  2026-27  curric
+I Number Systems                        5        6        6        6        6       6
+II Algebra                             20       20       20       20       20      20
+III Coordinate Geometry                 6        6        6        6        6       6
+IV Geometry                            16       15       15       15       15      15
+V Trigonometry                         12       12       12       12       12      12
+VI Mensuration                         10       10       10       10       10      10
+VII Statistics & Probability           11       11       11       11       11      11
+Total                                  80       80       80       80       80
+Papers whose unit totals differ from 2026-27 curriculum weights: ['2022-23']
+
+2) Trigonometry questions per paper (count, marks, by section)
+2022-23: 6 questions, 12 marks; by section A:3, B:2, C:3, E:4
+2023-24: 6 questions, 12 marks; by section A:3, B:2, C:3, E:4
+2024-25: 5 questions, 12 marks; by section A:2, B:2, C:3, D:5
+2025-26: 6 questions, 12 marks; by section A:3, B:2, C:3, E:4
+2026-27: 5 questions, 12 marks; by section A:2, B:2, C:3, D:5
+All 5 papers: 28 trig questions out of 190; 60 of 400 marks
+
+3) The 3-mark Section C trigonometry question in each paper
+2026-27 Q31: (A) find error in student's simplification; (B) prove (1/(sinx+cosx))^2=sec2x/2 given 1/(sinx-cosx)=cosecx/sqrt2 | step marks printed: B: 1/2,1,1/2,1/2,1/2 (sum 3)
+2025-26 Q29: main: sin+cos=sqrt3 => prove tan+cot=1; OR: (cosA-sinA+1)/(cosA+sinA-1)=cosecA+cotA | step marks printed: not reliably read
+2024-25 Q29: cos+sin=1 => prove cos-sin=+-1 | step marks printed: 1 1/2, 1, 1/2 (sum 3)
+2023-24 Q30: 1+sin2=3 sin cos => prove tan=1 or 1/2 | step marks printed: 1/2,1/2,1/2,1/2,1 (sum 3)
+2022-23 Q29: prove identity in tan^3, cot^3, sec cosec (layout garbled) | step marks printed: not read
+
+4) Worked solutions checked in code
+E1 (2024-25 Q29): (c+s)^2+(c-s)^2 simplifies to 2
+   solutions of cos+sin=1 in solver's range: [0, pi/2] -> cos-sin = [1, -1]
+E2 (2023-24 Q30): dividing by cos^2 and putting tan=t gives (t - 1)*(2*t - 1) = 0
+   roots: [1/2, 1]
+   back-substitute tan=1/2: 1+sin^2-3 sin cos = 0
+   back-substitute tan=1: 1+sin^2-3 sin cos = 0
+E3 (2026-27 Q31B): at tan x = 1/(1-sqrt2): given-condition residual 0.0e-122, claim residual 0.0e-121
+E4 (2026-27 Q23): (cosec2-sec2)/(cosec2+sec2) = 2/3
+E5 (A+B=60, A-B=30): {A: 45, B: 15}
+C6 (2025-26 Q29 as read): max of sin+cos = sqrt(2) = 1.4142; sqrt3 = 1.7321; reachable: False
+   2022-23 Q8 uses sin+cos=sqrt2 (reachable at 45 deg): tan+cot at 45 = 2

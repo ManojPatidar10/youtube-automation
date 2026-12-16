@@ -1,0 +1,165 @@
+{
+ "hash_crosscheck": {
+  "SHA1": "303/303",
+  "SHA256": "303/303",
+  "SHA512": "303/303"
+ },
+ "hmac_crosscheck": {
+  "SHA1": "100/100",
+  "SHA256": "100/100",
+  "SHA512": "100/100"
+ },
+ "hotp_appendixD": [
+  {
+   "count": "0",
+   "all_match": true
+  },
+  {
+   "count": "1",
+   "all_match": true
+  },
+  {
+   "count": "2",
+   "all_match": true
+  },
+  {
+   "count": "3",
+   "all_match": true
+  },
+  {
+   "count": "4",
+   "all_match": true
+  },
+  {
+   "count": "5",
+   "all_match": true
+  },
+  {
+   "count": "6",
+   "all_match": true
+  },
+  {
+   "count": "7",
+   "all_match": true
+  },
+  {
+   "count": "8",
+   "all_match": true
+  },
+  {
+   "count": "9",
+   "all_match": true
+  }
+ ],
+ "totp_appendixB": [
+  {
+   "t": 59,
+   "mode": "SHA1",
+   "all_match": true
+  },
+  {
+   "t": 59,
+   "mode": "SHA256",
+   "all_match": true
+  },
+  {
+   "t": 59,
+   "mode": "SHA512",
+   "all_match": true
+  },
+  {
+   "t": 1111111109,
+   "mode": "SHA1",
+   "all_match": true
+  },
+  {
+   "t": 1111111109,
+   "mode": "SHA256",
+   "all_match": true
+  },
+  {
+   "t": 1111111109,
+   "mode": "SHA512",
+   "all_match": true
+  },
+  {
+   "t": 1111111111,
+   "mode": "SHA1",
+   "all_match": true
+  },
+  {
+   "t": 1111111111,
+   "mode": "SHA256",
+   "all_match": true
+  },
+  {
+   "t": 1111111111,
+   "mode": "SHA512",
+   "all_match": true
+  },
+  {
+   "t": 1234567890,
+   "mode": "SHA1",
+   "all_match": true
+  },
+  {
+   "t": 1234567890,
+   "mode": "SHA256",
+   "all_match": true
+  },
+  {
+   "t": 1234567890,
+   "mode": "SHA512",
+   "all_match": true
+  },
+  {
+   "t": 2000000000,
+   "mode": "SHA1",
+   "all_match": true
+  },
+  {
+   "t": 2000000000,
+   "mode": "SHA256",
+   "all_match": true
+  },
+  {
+   "t": 2000000000,
+   "mode": "SHA512",
+   "all_match": true
+  },
+  {
+   "t": 20000000000,
+   "mode": "SHA1",
+   "all_match": true
+  },
+  {
+   "t": 20000000000,
+   "mode": "SHA256",
+   "all_match": true
+  },
+  {
+   "t": 20000000000,
+   "mode": "SHA512",
+   "all_match": true
+  }
+ ],
+ "totp_appendixB_20byte_key_only": {
+  "match": 6,
+  "mismatch": 12
+ },
+ "demo": {
+  "t": 1797422407,
+  "counter_bytes": "0000000003923760",
+  "hmac": "3df7f498dc194bc7e9b0de2547ba046256f99038",
+  "offset": 8,
+  "four_bytes": "e9b0de25",
+  "snum": 1773198885,
+  "code": "198885"
+ },
+ "pyotp_demo_same": true,
+ "pyotp_version": "unknown",
+ "tally": {
+  "match": 105,
+  "mismatch": 0
+ }
+}

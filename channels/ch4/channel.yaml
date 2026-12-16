@@ -1,0 +1,32 @@
+# Channel file for ch4: Technology explainers with a reproducible experiment.
+# Field list from docs/publishing.md section (c), "Channel file", plus channel_id (needed by the
+# uploader) and a few pipeline settings at the bottom.
+#
+# THIS REPOSITORY IS PUBLIC. Never put a phone number, email, password, token or AdSense
+# account id in this file. phone_label is a label such as SIM-A, never the number itself.
+
+channel_slug: ch4                     # folder name under channels/
+channel_name: "Raw Output"   # proposed, brand/brand.md rank 1; the owner confirms when creating the channel
+
+# --- The owner fills these in after creating the channel (publishing.md (a), B1 to B4, D4) ---
+channel_id: ""          # OWNER FILLS IN: "UC..." from Studio > Settings > Channel > Advanced settings. The uploader refuses to upload until this matches the authorised channel.
+channel_handle: ""      # OWNER FILLS IN: "@handle" exactly as Studio shows it after switching to the channel
+channel_url: ""         # OWNER FILLS IN: https://www.youtube.com/@handle
+phone_verified_on: ""   # OWNER FILLS IN: date of phone verification, YYYY-MM-DD
+phone_label: ""         # OWNER FILLS IN: SIM-A, SIM-B ... (label only, NEVER the number)
+feature_tier: standard  # standard | intermediate | advanced; update after verification
+adsense_linked_on: ""   # OWNER FILLS IN: date the single AdSense for YouTube account was linked (no account ids here)
+
+language: en                    # narration, title and description language (settings.yaml "language")
+default_category: "Science & Technology"  # exact name from the Studio category list; mapped to an API categoryId by the uploader
+audience_made_for_kids: false   # rulebook line 11; true only for content made for children
+playlists: []           # exact playlist names, created by hand in Studio first (publishing.md D3)
+description_footer: "Narration in this video is an AI-generated voice (Sarvam AI text-to-speech). Diagrams and code are our own."
+
+# --- Pipeline settings (not in publishing.md) ---
+default_publish_time: "18:30"       # planned schedule time written into settings.yaml (IST)
+timezone: Asia/Kolkata
+voice:                              # docs/voice.md section 5: proposed, not yet auditioned
+  language_code: en-IN
+  speaker: girish_en_documentary
+  group: sentence                   # exact sentence timings for captions

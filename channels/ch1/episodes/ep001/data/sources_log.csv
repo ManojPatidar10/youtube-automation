@@ -1,0 +1,54 @@
+item,value,unit,period,basis,source_url,page_or_table,note
+segment_revenue_internet_ticketing,153551.25,INR lakh,FY2025-26 (year to 31 Mar 2026),standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment information - segment revenue - Internet Ticketing,NSE integrated filing dated 26 May 2026
+segment_result_internet_ticketing,126791.96,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment information - segment result (PBT and interest) - Internet Ticketing,
+segment_revenue_catering,239875.37,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment revenue - Catering,
+segment_result_catering,24989.71,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment result - Catering,
+segment_revenue_railneer,40750.93,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment revenue - Railneer,
+segment_result_railneer,5566.18,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment result - Railneer,
+segment_revenue_tourism,89007.58,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment revenue - Tourism,
+segment_result_tourism,12750.42,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment result - Tourism,
+inter_segment_revenue,1698.82,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment revenue - less inter-segment,
+revenue_from_operations,521486.31,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Statement of results / segment reconciliation,
+unallocable_net,17409.75,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Segment result reconciliation - other unallocable expenditure net of unallocable income,sign: added to segment total to reach PBT (170098.27+17409.75=187508.02) i.e. net unallocable income
+profit_before_tax,187508.02,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Statement of results,
+profit_after_tax,139336.68,INR lakh,FY2025-26,standalone audited,https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_161690_26052026223824_iXBRL_WEB.html,Statement of results,
+tickets_booked_online,4529.83,lakh tickets,FY2023-24,annual report,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,25th Annual Report FY2023-24 pp.24-25 (Internet ticketing section),
+tickets_per_day_online,12.38,lakh per day,FY2023-24,annual report,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,25th Annual Report pp.02-03; Directors' Report p.49,
+share_reserved_tickets_online,82.68,percent,FY2023-24,annual report,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,25th Annual Report pp.02-03,share of Indian Railways reserved ticket booking
+passengers_eticket,8025.06,lakh passengers,FY2023-24,annual report,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,25th Annual Report pp.24-25,
+internet_ticketing_share_of_revenue,30.33,percent,FY2023-24,annual report,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,25th Annual Report pp.24-25,
+seg_rev_catering,1947.19,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,25th Annual Report printed p.111 Segmental operative revenue,
+seg_rev_railneer,326.66,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_rev_internet_ticketing,1295.31,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111; also Internet Ticketing section p.104,
+seg_rev_tourism,549.22,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_rev_state_teertha,151.80,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_profit_catering,268.80,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111 Segmental Profit,
+seg_profit_railneer,29.22,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_profit_internet_ticketing,1067.59,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_profit_tourism,-19.14,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_profit_state_teertha,29.43,INR crore,FY2023-24,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_rev_internet_ticketing,1198.03,INR crore,FY2022-23,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+seg_profit_internet_ticketing,1020.93,INR crore,FY2022-23,MD&A table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.111,
+revenue_from_operations,4270.18,INR crore,FY2023-24,Directors report table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.49,
+pat,1111.26,INR crore,FY2023-24,Directors report table,https://bseindia.com/xml-data/corpfiling/AttachHis/fdc59c22-152c-4d71-9bfb-65166a8dbe5b.pdf,p.49,
+fee_rate_pre2016_nonac,20,INR per ticket,FY2014-FY2017,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,Prospectus 7 Oct 2019 p.120 and p.134,service charge excl. service tax
+fee_rate_pre2016_ac,40,INR per ticket,FY2014-FY2017,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.120 and p.134,
+fee_withdrawn_date,2016-11-23,date,,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.120 (w.e.f. 23 Nov 2016); p.134 says removed 22 Nov 2016,two dates in same document - flag
+mor_reimbursement,800.00,INR million,FY2017-18,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134 (also risk factor p.23),
+mor_reimbursement,880.00,INR million,FY2018-19,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134,
+reimbursement_withdrawn,2019-07-19,date,,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134,Department of Economic Affairs
+mor_authorised_own_charges,2019-08-05,date,,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134,
+fee_rate_from_2019_nonac,15,INR per ticket + GST,from 1 Sep 2019,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134,
+fee_rate_from_2019_ac,30,INR per ticket + GST,from 1 Sep 2019,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134,
+fee_rate_from_2019_upi_nonac,10,INR per ticket,from 1 Sep 2019,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134,BHIM/UPI
+fee_rate_from_2019_upi_ac,20,INR per ticket,from 1 Sep 2019,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.134,BHIM/UPI
+fee_rate_from_2019_confirm,15/30 + GST,INR per ticket,w.e.f. 1 Sep 2019,PIB release 22 Nov 2019,https://pib.gov.in/newsite/PrintRelease.aspx?relid=194901,PIB Convenience Fee on Railways e-Tickets,
+seg_rev_internet_ticketing,4693.07,INR million,FY2016-17,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,pp.126-127 (30.16% of total),
+seg_rev_internet_ticketing,2071.28,INR million,FY2017-18,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,pp.126-127 (13.63% of total),reimbursement of 800m stated on p.134; whether it sits inside segment revenue NOT VERIFIED
+seg_rev_internet_ticketing,2345.86,INR million,FY2018-19,prospectus,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,pp.126-127 (12.35% of total),reimbursement of 880m stated on p.134; whether it sits inside segment revenue NOT VERIFIED
+online_rail_bookings,209,million (approx),FY2016-17,prospectus industry section,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.120,"about"; industry (CRISIL) section
+online_rail_bookings,247,million (approx),FY2017-18,prospectus industry section,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.120,
+online_rail_bookings,284,million (approx),FY2018-19,prospectus industry section,https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1570791583147.pdf,p.120 and p.133,
+tickets_per_day_online,13.88,lakh per day,FY2024-25,company website,https://irctc.com/internet-ticketing.php,Internet Ticketing page,
+share_reserved_tickets_online,86.38,percent,FY2024-25,company website,https://irctc.com/internet-ticketing.php,Internet Ticketing page,
+passengers_eticket,8911,lakh passengers,FY2024-25,company website,https://irctc.com/internet-ticketing.php,Internet Ticketing page,ratio 1.76 passengers per ticket

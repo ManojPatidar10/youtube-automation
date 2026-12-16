@@ -1,0 +1,2 @@
+hmac_result_hex,offset,dbc_hex,digits,hotp,source_url,reference
+1f8698690e02ca16618550ef7f19da8e945b555a,10,50ef7f19,6,872921,https://www.rfc-editor.org/rfc/rfc4226.txt,RFC 4226 Section 5.4 p.7
