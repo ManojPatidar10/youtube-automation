@@ -1,0 +1,8 @@
+# Python 3.9+; also needs ffmpeg and ffprobe on PATH, and Node 18+ for pipeline/video (npm ci there).
+PyYAML>=6.0
+google-api-python-client>=2.150
+google-auth>=2.30
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+# tests
+pytest>=8
