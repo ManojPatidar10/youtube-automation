@@ -1,0 +1,7 @@
+# Rules for every episode-1 agent
+Read first: /home/claude/studio/00-brief/brief.md (rules, owner decisions, the four channels), your channel's entry in /home/claude/studio/03-channels/channels.json, and /home/claude/studio/01-strategy/policy-rulebook.md Part A (pass/fail checklist) plus your niche's Part B flag.
+Tools: WebSearch and WebFetch read web pages and many PDFs. The shell cannot download from other websites. Capture data by transcribing figures into CSV with the source URL and page/table reference on every row. Never fill a gap with an estimate or a blog number.
+Save files as you go (do not hold everything until the end), so work survives an interruption. If files from an earlier attempt exist in your folder, check them and continue rather than starting over.
+Fact pack (factpack.md) always contains: the question and a three-sentence answer; numbered claims, each with exact figure, period, source link and page/clause; the original input worked in python3 (data under ep001/data/, script ep001/analysis.py or ep001/experiment/, run it, include output); what the sources do not tell us; claims you could not verify (the script will be forbidden from using them); which checklist lines apply.
+topics.md: the next six episode topics with a one-line angle and primary source each, varied so they do not form a template series.
+Final message back: at most 150 words: topic chosen, headline finding in one sentence, file paths, what you could not verify.

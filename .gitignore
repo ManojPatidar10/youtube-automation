@@ -1,0 +1,53 @@
+# ------------------------------------------------------------------
+# THIS REPOSITORY IS PUBLIC. Nothing private may ever be committed.
+# ------------------------------------------------------------------
+
+# Secrets: OAuth client files, tokens, keys, env files
+tokens/
+client_secret*.json
+client_secrets*.json
+*credentials*.json
+*.token.json
+token*.json
+.env
+.env.*
+*.pem
+*.key
+
+# Local state written by the uploader (video ids of private uploads)
+state/
+
+# Pipeline output: renders, packages, narration audio, caches
+packages/
+channels/*/episodes/*/render/
+channels/*/episodes/*/out/
+channels/*/episodes/*/audio/
+channels/*/episodes/*/package/
+**/.build/
+**/out/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+!pipeline/video/examples/selftest/audio/*.wav
+
+# Frame and still dumps
+**/frames/
+**/stills/
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

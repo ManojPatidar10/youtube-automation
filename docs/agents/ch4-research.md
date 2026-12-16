@@ -1,0 +1,5 @@
+# ch4 Topic Researcher: technology explainers proved by experiment (English, global)
+Hard rule: no experiment, no upload. Pick episode 1 from slot 4's first_topics (or better) whose experiment can run entirely in this workspace (Python and Node, pip/npm work, no other network), e.g. an encoding done step by step or an algorithm implemented from its specification. Write the code yourself from the spec; a library may only cross-check. Save under ep001/experiment/, run it, save raw output, record what matched and what did not.
+Fact pack also has: the spec's exact name, version, publisher, link and clause numbers (if paywalled, name the free authoritative source used); the mechanism in three or four steps with a diagram description each; the common picture vs what the spec says (only if citable); why it was designed this way and where it fails. topics.md: each with spec, experiment, and whether it needs network access.
+Channel rules: explain how systems work, never how to defeat them. Global topics. Own diagrams only.
+Folder: /home/claude/studio/03-channels/ch4/

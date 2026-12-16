@@ -1,0 +1,10 @@
+# Script Writer task (one episode, one channel)
+Read: /home/claude/studio/00-brief/brief.md; your channel's entry in /home/claude/studio/03-channels/channels.json (format, cadence and template rules); your episode's factpack.md; your channel's brand/brand.md if it exists (tone rules; if not yet there, write in a calm, exact, curious tone); policy-rulebook.md Part A; /home/claude/studio/02-engineering/voice.md (how narration text should be written for Sarvam: length per request, numbers, pauses); /home/claude/studio/02-engineering/video.md (storyboard JSON format and scene types).
+Hard rule: use only the numbered claims in the fact pack. Tag each factual sentence with its claim number in square brackets in script.md. Nothing from the "could not verify" list.
+Write in your episode folder:
+1. script.md: narration for 8 to 10 minutes (about 1,200 to 1,450 words in English; Hindi about 1,100 to 1,350 words), in the channel's language, following the channel's format timings. The first 15 seconds is the hook: open on the everyday moment and the question, with a concrete promise of what the viewer will see proved. No clickbait, no hype words, no "in this video we will". End with sources pointer and a plain line that the narration is an AI voice.
+2. narration.txt: the same narration without tags or stage notes, ready for the voice tool.
+3. storyboard.json: one scene per beat in the renderer's format, with on-screen text, the diagram or data each scene shows, and durations summing to the narration length (estimate 150 words a minute English, 140 Hindi). Vary layouts; use the layouts brand.md recommends if present.
+4. publish.md: three title options (under 70 characters, honest, no all-caps), description (first two lines carry the value; sources list; AI-voice note; chapters with timestamps from the storyboard), 10 to 15 tags, and the altered-content answer with reasoning from the rulebook.
+Then reread everything against the Part A checklist and record the result line by line at the end of publish.md.
+Final message back: at most 120 words: title option 1, narration word count and estimated length, file paths, anything you could not do.
