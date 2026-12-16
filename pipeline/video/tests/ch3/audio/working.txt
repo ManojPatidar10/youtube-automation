@@ -1,0 +1,1 @@
+पहले दोनों squares जोड़ो। फिर value रखो। Marking scheme में तीन entries हैं।

@@ -1,0 +1,102 @@
+{
+  "schema": "tts_sarvam.timings/1",
+  "script": "ledger.txt",
+  "language_code": "hi-IN",
+  "voice": "anand_hi_documentary",
+  "model": "bulbul:v4-flash",
+  "dry_run": true,
+  "settings": {
+    "group": "sentence",
+    "max_chars": 2000,
+    "sample_rate": 22050,
+    "pace": null,
+    "pitch": null,
+    "loudness": null,
+    "temperature": null,
+    "enable_preprocessing": true,
+    "sentence_gap_ms": 200,
+    "paragraph_gap_ms": 500
+  },
+  "audio": {
+    "wav": "ledger.wav",
+    "mp3": "ledger.mp3",
+    "duration": 5.5,
+    "wav_frames": 121274,
+    "mp3_duration": 5.564
+  },
+  "totals": {
+    "paragraphs": 1,
+    "sentences": 2,
+    "requests": 2,
+    "characters_sent": 65,
+    "words": 12,
+    "sentence_seconds": 5.3,
+    "gap_seconds": 0.2
+  },
+  "checks": {
+    "wav_frames_equal_sum_of_parts": true,
+    "sentences_in_order_without_overlap": true,
+    "sentence_time_plus_gaps_equals_total": true,
+    "first_sentence_starts_at_zero": true,
+    "last_sentence_ends_at_total": true,
+    "mp3_within_0.3s_of_wav": true
+  },
+  "timing_note": "Times are seconds from the start of the WAV. 'measured' = the sentence had its own request, so its length is exact. 'estimated' = it shared a request and got a share of that audio by character count.",
+  "requests": [
+    {
+      "index": 0,
+      "chars": 33,
+      "sentences": [
+        0
+      ],
+      "start": 0.0,
+      "end": 3.05,
+      "request_id": null
+    },
+    {
+      "index": 1,
+      "chars": 32,
+      "sentences": [
+        1
+      ],
+      "start": 3.25,
+      "end": 5.5,
+      "request_id": null
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "paragraph": 0,
+      "request": 0,
+      "text": "एक ई-टिकट का हिसाब, लाइन दर लाइन।",
+      "chars": 33,
+      "start": 0.0,
+      "end": 3.05,
+      "duration": 3.05,
+      "start_frame": 0,
+      "end_frame": 67252,
+      "timing": "measured"
+    },
+    {
+      "index": 1,
+      "paragraph": 0,
+      "request": 1,
+      "text": "मुनाफ़ा तेईस रुपये सत्तावन पैसे।",
+      "chars": 32,
+      "start": 3.25,
+      "end": 5.5,
+      "duration": 2.25,
+      "start_frame": 71662,
+      "end_frame": 121274,
+      "timing": "measured"
+    }
+  ],
+  "dry_run_simulation": {
+    "assumed_words_per_minute": 150.0,
+    "pace": 1.0,
+    "pause_after_sentence_s": 0.25,
+    "worst_estimated_vs_simulated_sentence_end_s": 0.0,
+    "note": "Silence only. Lengths are simulated, not measured from any voice."
+  }
+}

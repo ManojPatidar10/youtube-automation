@@ -1,0 +1,298 @@
+/* Studio video identity. One stylesheet shared by the video player and the thumbnail page.
+   Every colour is a CSS variable so a storyboard can re-skin a channel via "theme". */
+
+@font-face { font-family: "Anek"; font-style: normal; font-weight: 100 800; font-stretch: 75% 125%;
+  src: url(../fonts/anek-latin-latin-standard-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Anek"; font-style: normal; font-weight: 100 800; font-stretch: 75% 125%;
+  src: url(../fonts/anek-latin-latin-ext-standard-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Anek"; font-style: normal; font-weight: 100 800; font-stretch: 75% 125%;
+  src: url(../fonts/anek-devanagari-devanagari-standard-normal.woff2) format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09; }
+@font-face { font-family: "JBMono"; font-style: normal; font-weight: 100 800;
+  src: url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); }
+/* All StudioSym faces must share one weight range: Chromium consults only the group of faces whose
+   descriptors match best, so a face with a different range would hide the others.
+   StudioSym: last stop in every font stack, for maths and Greek (θ, √, ≤) that the brand fonts lack.
+   JetBrains Mono (OFL) Latin, Latin-ext and Greek subsets. */
+@font-face { font-family: "StudioSym"; font-style: normal; font-weight: 100 900;
+  src: url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "StudioSym"; font-style: normal; font-weight: 100 900;
+  src: url(../fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "StudioSym"; font-style: normal; font-weight: 100 900;
+  src: url(../fonts/jetbrains-mono-greek-wght-normal.woff2) format("woff2");
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+/* Arrows, maths operators, ticks (⇒ √ ≠ ≤ ✓) that neither the brand fonts nor JetBrains' subsets carry:
+   DejaVu Sans (Bitstream Vera licence, fonts/LICENSE-dejavu.txt), bundled so no render depends on the machine's fonts. */
+@font-face { font-family: "StudioSym"; font-style: normal; font-weight: 100 900;
+  src: url(../fonts/dejavu-sans-symbols.ttf) format("truetype");
+  unicode-range: U+2190-21FF,U+2200-22FF,U+2300-23FF,U+25A0-25FF,U+2600-27BF,U+2070-209F,U+2150-218F; }
+
+:root {
+  --ink: #15132E;        /* deep indigo: dark scenes, text on light */
+  --ink-2: #221F4A;      /* raised surface on ink */
+  --ink-3: #37337A;      /* hairlines and tracks on ink */
+  --paper: #F5EFE4;      /* warm paper: light scenes, text on dark */
+  --paper-2: #E9DFCD;    /* raised surface / hairlines on paper */
+  --accent: #FFAE1A;     /* marigold: the one loud colour */
+  --accent-2: #F2553D;   /* vermilion: emphasis, debit, highlight */
+  --ok: #17B8A6;         /* teal: success, credit */
+  --muted-ink: #A7A3CE;  /* secondary text on ink */
+  --muted-paper: #6B6788;/* secondary text on paper */
+  --font: "Anek", "StudioSym", sans-serif;
+  --mono: "JBMono", "Anek", "StudioSym", monospace;   /* non-Latin labels fall through to Anek */
+  /* Everything below is derived from the ten colour keys unless a channel sets it (lib/channels.js). */
+  --display: var(--font); --num: var(--font); --hand: var(--font);
+  --display-weight: 800; --display-lh: 0.96; --display-lh-nolatin: 1.22; --display-track: -0.012em; --display-wdth: "wdth" 78;
+  --mono-weight: 600; --mono-track: 0.14em; --mono-transform: uppercase;
+  --series-paper: var(--ink); --series-ink: var(--paper); --hi-paper: var(--accent-2); --hi-ink: var(--accent);
+  --context: var(--paper-2); --rule: var(--paper-2); --axis: var(--ink);
+  --stamp: var(--accent-2); --stamp-ink: var(--accent); --pen: var(--ink); --fail: var(--accent-2); --wipe: var(--accent);
+  --surface-paper: color-mix(in srgb, var(--paper) 35%, white);
+  --cap-bg: color-mix(in srgb, var(--ink) 90%, transparent); --cap-fg: #fff; --cap-font: var(--font); --cap-weight: 600; --cap-radius: 14px; --cap-size: 40px; --cap-border: none;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+body { font-family: var(--font); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; contain: layout paint; }
+.fit { position: absolute; inset: 0; transform-origin: 50% 0; }
+.captions-on .fit { transform: scale(0.88); }
+.scene.bg-ink    { background: var(--ink);    color: var(--paper); --fg: var(--paper); --bg: var(--ink);   --muted: var(--muted-ink);   --line: var(--ink-3);   --surface: var(--ink-2); --hl: var(--hi-ink);
+  --bar: var(--series-ink); --bar-hi: var(--hi-ink); --stamp-c: var(--stamp-ink); --pen-c: var(--hi-ink); --rule-c: color-mix(in srgb, var(--ink-3) 70%, transparent); --margin-c: color-mix(in srgb, var(--hi-ink) 55%, transparent); }
+.scene.bg-paper  { background: var(--paper);  color: var(--ink);   --fg: var(--ink);   --bg: var(--paper); --muted: var(--muted-paper); --line: var(--paper-2); --surface: var(--surface-paper); --hl: var(--hi-paper);
+  --bar: var(--series-paper); --bar-hi: var(--hi-paper); --stamp-c: var(--stamp); --pen-c: var(--pen); --rule-c: var(--rule); --margin-c: var(--hi-paper); }
+.scene.bg-accent { background: var(--accent); color: var(--ink);   --fg: var(--ink);   --bg: var(--accent);--muted: color-mix(in srgb, var(--ink) 72%, var(--accent)); --line: color-mix(in srgb, var(--ink) 22%, var(--accent)); --surface: color-mix(in srgb, white 30%, var(--accent)); --hl: var(--ink);
+  --bar: var(--ink); --bar-hi: var(--ink); --stamp-c: var(--ink); --pen-c: var(--ink); --rule-c: color-mix(in srgb, var(--ink) 18%, transparent); --margin-c: var(--ink); }
+
+/* ---------- type ---------- */
+.display { font-family: var(--display); font-weight: var(--display-weight); font-variation-settings: var(--display-wdth); line-height: var(--display-lh); letter-spacing: var(--display-track); }
+.body    { font-family: var(--font); font-weight: 500; font-variation-settings: "wdth" 100; line-height: 1.2; }
+.mono    { font-family: var(--mono); font-weight: var(--mono-weight); letter-spacing: var(--mono-track); text-transform: var(--mono-transform); }
+.hand    { font-family: var(--hand); font-weight: 400; color: var(--pen-c); }
+.em      { color: var(--hl); }
+/* Scripts with marks above and below the line need air, and tracking breaks their clusters. */
+.nolatin .display { line-height: var(--display-lh-nolatin); letter-spacing: 0; }
+.nolatin .mono { letter-spacing: 0.03em; }
+
+.underline { position: absolute; background: var(--hl); transform-origin: 0 50%; border-radius: 99px; }
+
+/* word-by-word mask reveal: outer clips, inner slides */
+.w  { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.14em 0.05em 0.2em; margin: -0.14em -0.05em -0.2em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* ---------- shared background texture ---------- */
+.bgfx { position: absolute; inset: -80px; pointer-events: none; }
+.bg-ink .dots   { background-image: radial-gradient(circle, color-mix(in srgb, var(--muted-ink) 22%, transparent) 2px, transparent 2.6px); background-size: 48px 48px; }
+.bg-paper .dots { background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 13%, transparent) 2px, transparent 2.6px); background-size: 48px 48px; }
+.bg-accent .dots{ background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 2px, transparent 2.6px); background-size: 48px 48px; }
+/* channel textures. bgfx sits at inset -80px, so screen x = css x - 80 */
+.bgfx.tex-ledger { inset: 0; background-image:
+    linear-gradient(to right, transparent 56px, var(--margin-c) 56px 59px, transparent 59px 66px, var(--margin-c) 66px 69px, transparent 69px),
+    repeating-linear-gradient(to bottom, transparent 0 62px, var(--rule-c) 62px 64px); }
+.bgfx.tex-ruled { inset: 0; background-image:
+    linear-gradient(to right, transparent 56px, var(--margin-c) 56px 59px, transparent 59px 65px, var(--margin-c) 65px 68px, transparent 68px),
+    repeating-linear-gradient(to bottom, transparent 0 62px, var(--rule-c) 62px 64px); }
+.bg-ink .bgfx.tex-ruled, .bg-ink .bgfx.tex-ledger { opacity: .55; }
+.bgfx.nomargin { background-image: repeating-linear-gradient(to bottom, transparent 0 62px, var(--rule-c) 62px 64px); }
+.bgfx.tex-dotgrid { inset: 0; background-image: radial-gradient(circle, var(--rule-c) 1.7px, transparent 2.3px); background-size: 32px 32px; background-position: 16px 16px; }
+.bg-ink .bgfx.tex-dotgrid { background-image: radial-gradient(circle, color-mix(in srgb, var(--muted-ink) 30%, transparent) 1.7px, transparent 2.3px); }
+.bgfx.tex-mmgrid { inset: 0; --g1: color-mix(in srgb, var(--hl) 7%, transparent); --g2: color-mix(in srgb, var(--hl) 17%, transparent);
+  background-image: linear-gradient(to right, var(--g2) 2px, transparent 2px), linear-gradient(to bottom, var(--g2) 2px, transparent 2px),
+                    linear-gradient(to right, var(--g1) 1px, transparent 1px), linear-gradient(to bottom, var(--g1) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: 0 0; }
+/* edge rulers: survey-sheet axis ticks (ch2), notebook ruler (ch4) */
+.texticks { position: absolute; inset: 0; pointer-events: none; }
+.texticks.tex-dotgrid { background:
+    repeating-linear-gradient(to right, var(--fg) 0 2px, transparent 2px 64px) 0 100% / 100% 14px no-repeat,
+    repeating-linear-gradient(to bottom, var(--fg) 0 2px, transparent 2px 64px) 0 0 / 14px 100% no-repeat; opacity: .5; }
+.texticks.tex-mmgrid { background:
+    repeating-linear-gradient(to right, var(--hl) 0 2px, transparent 2px 120px) 0 0 / 100% 22px no-repeat,
+    repeating-linear-gradient(to right, var(--hl) 0 1px, transparent 1px 24px) 0 0 / 100% 10px no-repeat,
+    repeating-linear-gradient(to bottom, var(--hl) 0 2px, transparent 2px 120px) 0 0 / 22px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--hl) 0 1px, transparent 1px 24px) 0 0 / 10px 100% no-repeat; opacity: .45; }
+
+/* ---------- overlays: page stamp and margin note (any scene) ---------- */
+.stamp { position: absolute; z-index: 20; color: var(--stamp-c); border: 5px solid var(--stamp-c); outline: 2px solid var(--stamp-c); outline-offset: 5px;
+  border-radius: 8px; padding: 12px 22px 8px; font: var(--display-weight) 34px/1.3 var(--display); white-space: nowrap; transform-origin: 50% 50%; mix-blend-mode: multiply; }
+.bg-ink .stamp { mix-blend-mode: normal; }
+.stamp .st-sub { font: 600 22px/1.3 var(--font); letter-spacing: .02em; opacity: .9; }
+.mnote { position: absolute; z-index: 20; padding: 6px 0 6px 22px; }
+.mnote::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--stamp-c); transform: scaleY(var(--barp, 0)); transform-origin: 50% 0; border-radius: 3px; }
+.mnote .mn-text { font: 600 34px/1.35 var(--hand); color: var(--stamp-c); }
+.glow { position: absolute; border-radius: 50%; }
+
+/* ---------- persistent chrome ---------- */
+#chrome { position: absolute; inset: 0; pointer-events: none; z-index: 50; color: var(--paper); --track: color-mix(in srgb, var(--paper) 16%, transparent); --fill: var(--hi-ink); }
+#chrome.on-paper  { color: var(--ink); --track: color-mix(in srgb, var(--ink) 12%, transparent); --fill: var(--hi-paper); }
+#chrome.on-accent { color: var(--ink); --track: color-mix(in srgb, var(--ink) 16%, transparent); --fill: var(--ink); }
+#chrome .tag { position: absolute; left: 96px; top: 62px; font-size: 22px; display: flex; align-items: center; gap: 14px; }
+#chrome .tag i { width: 14px; height: 14px; border-radius: 50%; background: var(--fill); display: block; }
+#chrome .count { position: absolute; right: 96px; top: 62px; font-size: 22px; }
+#chrome .count b { font-weight: 600; opacity: .5; }
+#chrome .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--track); }
+#chrome .bar i { display: block; height: 100%; width: 100%; background: var(--fill); transform-origin: 0 50%; }
+
+#captions { position: absolute; left: 0; right: 0; bottom: 18px; height: 114px; display: flex; justify-content: center; align-items: center; z-index: 60; pointer-events: none; }
+#captions span { display: none; max-width: 1500px; text-align: center; font-family: var(--cap-font); font-weight: var(--cap-weight); font-size: var(--cap-size); line-height: 1.25; color: var(--cap-fg); background: var(--cap-bg);
+  padding: 9px 26px 7px; border-radius: var(--cap-radius); white-space: pre-line; box-shadow: inset var(--cap-border); }
+.nolatin #captions span { line-height: 1.4; padding: 6px 26px 4px; }
+
+#wipe { position: absolute; top: -10%; height: 120%; width: 220px; left: 0; background: var(--wipe); z-index: 40; display: none; will-change: transform; }
+
+/* =====================================================================
+   Scene: title
+   ===================================================================== */
+.s-title .kicker { position: absolute; left: 96px; top: 250px; font-size: 28px; color: var(--hl); display: flex; align-items: center; gap: 20px; }
+.s-title .kicker i { display: block; height: 4px; width: 90px; background: var(--hl); transform-origin: 0 50%; }
+.s-title h1 { position: absolute; left: 96px; top: 318px; width: 1080px; font-size: 172px; }
+.s-title .sub { position: absolute; left: 100px; width: 900px; font-size: 44px; color: var(--muted); }
+
+.s-title svg.motif { position: absolute; right: 40px; top: 120px; width: 760px; height: 860px; overflow: visible; }
+
+/* =====================================================================
+   Scene: phone
+   ===================================================================== */
+.s-phone .device { position: absolute; left: 230px; top: 128px; width: 420px; height: 850px; border-radius: 66px; background: var(--ink); padding: 16px;
+  box-shadow: 0 50px 90px color-mix(in srgb, var(--ink) 28%, transparent), 0 12px 24px color-mix(in srgb, var(--ink) 18%, transparent), inset 0 0 0 3px var(--ink-3); will-change: transform; }
+.s-phone .screenwrap { position: relative; width: 100%; height: 100%; border-radius: 52px; overflow: hidden; background: var(--surface-paper); }
+.s-phone .notch { position: absolute; left: 50%; top: 14px; width: 110px; height: 28px; margin-left: -55px; border-radius: 14px; background: var(--ink); z-index: 5; }
+.s-phone .screen { position: absolute; inset: 0; padding: 74px 30px 30px; color: var(--ink); will-change: transform; display: flex; flex-direction: column; align-items: center; }
+.s-phone .screen .sh { font: 600 20px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-paper); }
+.s-phone .screen.scan { background: var(--ink); color: var(--paper); }
+.s-phone .screen.scan .sh { color: var(--muted-ink); }
+.s-phone .qrbox { position: relative; width: 290px; height: 290px; margin-top: 110px; }
+.s-phone .qrbox svg { position: absolute; inset: 22px; width: 246px; height: 246px; background: var(--surface-paper); border-radius: 10px; }
+.s-phone .qrbox .corner { position: absolute; width: 54px; height: 54px; border: 7px solid var(--accent); }
+.s-phone .qrbox .c1 { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 16px 0 0 0; }
+.s-phone .qrbox .c2 { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 16px 0 0; }
+.s-phone .qrbox .c3 { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 16px; }
+.s-phone .qrbox .c4 { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 16px 0; }
+.s-phone .qrbox .beam { position: absolute; left: 6px; right: 6px; height: 6px; top: 0; border-radius: 3px; background: var(--accent); box-shadow: 0 0 26px 6px color-mix(in srgb, var(--accent) 65%, transparent); }
+.s-phone .scanhint { margin-top: 64px; font: 600 30px var(--font); color: var(--paper); text-align: center; }
+.s-phone .payee { margin-top: 44px; display: flex; align-items: center; gap: 16px; font: 600 30px var(--font); }
+.s-phone .payee i { width: 58px; height: 58px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.s-phone .payee i svg { width: 34px; height: 34px; }
+.s-phone .amount { margin-top: 46px; height: 120px; font-size: 112px; display: flex; align-items: flex-start; white-space: nowrap; }
+.s-phone .amount .caret { display: inline-block; width: 6px; height: 92px; margin: 8px 0 0 6px; background: var(--accent-2); border-radius: 3px; }
+.s-phone .keys { margin-top: auto; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.s-phone .keys b { height: 74px; border-radius: 20px; background: var(--paper-2); font: 600 34px var(--font); display: flex; align-items: center; justify-content: center; }
+.s-phone .lock { margin-top: 56px; width: 84px; height: 84px; border-radius: 50%; background: var(--paper-2); display: flex; align-items: center; justify-content: center; }
+.s-phone .lock svg { width: 46px; height: 46px; }
+.s-phone .pinrow { margin-top: 46px; display: flex; gap: 22px; height: 44px; align-items: center; }
+.s-phone .pinrow i { width: 36px; height: 36px; border-radius: 50%; border: 4px solid var(--ink); display: block; }
+.s-phone .pinlabel { margin-top: 26px; font: 600 30px var(--font); }
+.s-phone .screen.done { background: var(--ok); color: #fff; justify-content: center; padding-top: 30px; }
+.s-phone .screen.done .tick { width: 190px; height: 190px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.s-phone .screen.done .tick svg { width: 110px; height: 110px; }
+.s-phone .screen.done .dl { margin-top: 36px; font-size: 76px; color: #fff; }
+.s-phone .screen.done .dv { margin-top: 6px; font: 600 40px var(--font); opacity: .92; }
+
+.s-phone .copy { position: absolute; left: 820px; top: 0; width: 1000px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+.s-phone .copy h2 { font-size: 124px; margin-bottom: 64px; }
+.s-phone .steprow { position: relative; display: flex; align-items: center; gap: 34px; height: 124px; }
+.s-phone .steprow .num { position: relative; width: 104px; height: 84px; font-size: 32px; display: flex; align-items: center; justify-content: center; z-index: 1; flex: none; letter-spacing: .06em; }
+.s-phone .steprow .num .plate { position: absolute; inset: 0; border-radius: 18px; background: var(--accent); z-index: -1; transform-origin: 0 50%; }
+.s-phone .steprow .num .ring { position: absolute; inset: 0; border-radius: 18px; border: 4px solid var(--line); z-index: -2; }
+.s-phone .steprow .lbl { font-size: 64px; font-weight: 700; font-variation-settings: "wdth" 88; white-space: nowrap; }
+.s-phone .steprow .done { width: 52px; height: 52px; flex: none; }
+
+/* =====================================================================
+   Scene: flow
+   ===================================================================== */
+.s-flow h2 { position: absolute; left: 96px; top: 124px; font-size: 92px; width: 1500px; }
+.s-flow .world { position: absolute; inset: 0; will-change: transform; }
+.s-flow svg.wires { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.s-flow .node { position: absolute; display: flex; flex-direction: column; align-items: center; width: 360px; margin-left: -180px; will-change: transform; }
+.s-flow .node .disc { position: relative; width: 148px; height: 148px; border-radius: 50%; background: var(--surface); border: 4px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.s-flow .node.big .disc { width: 196px; height: 196px; background: var(--accent); border-color: var(--accent); }
+.s-flow .node .disc svg { width: 56%; height: 56%; }
+.s-flow .node .ring { position: absolute; inset: -4px; border-radius: 50%; border: 5px solid var(--accent); opacity: 0; }
+.s-flow .node .nl, .s-flow .node .ns { position: relative; z-index: 2; }
+.s-flow .node .nl { margin-top: 18px; font-size: 44px; font-weight: 700; font-variation-settings: "wdth" 88; white-space: nowrap; line-height: 1.05; }
+.s-flow .node .ns { margin-top: 8px; font-size: 20px; color: var(--muted); white-space: nowrap; }
+.s-flow .badge { position: absolute; font: 700 38px var(--font); padding: 8px 22px 5px; border-radius: 999px; white-space: nowrap; color: #fff; will-change: transform; }
+.s-flow .badge.debit { background: var(--accent-2); }
+.s-flow .badge.credit { background: var(--ok); }
+.s-flow .badge.ok { background: var(--ok); }
+.s-flow .tickmark { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: var(--ok); display: flex; align-items: center; justify-content: center; }
+.s-flow .tickmark svg { width: 36px; height: 36px; }
+.s-flow .stepbar { position: absolute; left: 96px; right: 96px; bottom: 56px; height: 116px; }
+.s-flow .stepbar .panel { position: absolute; inset: 0; border-radius: 28px; background: var(--surface); transform-origin: 50% 50%; }
+.s-flow .stepline { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 28px; }
+.s-flow .stepline .sn { font-size: 26px; background: var(--accent); color: var(--ink); border-radius: 12px; padding: 12px 18px 10px; flex: none; letter-spacing: .08em; }
+.s-flow .stepline .st { font-size: 58px; font-weight: 700; font-variation-settings: "wdth" 88; white-space: nowrap; }
+
+/* =====================================================================
+   Scene: chart
+   ===================================================================== */
+.s-chart h2 { position: absolute; left: 96px; top: 128px; font-size: 104px; width: 1700px; }
+.s-chart .sub { position: absolute; left: 100px; font-size: 38px; color: var(--muted); width: 1500px; }
+.s-chart .plot { position: absolute; left: 96px; right: 96px; bottom: 150px; }
+.s-chart .gridline { position: absolute; left: 0; right: 0; height: 2px; background: var(--line); transform-origin: 0 50%; }
+.s-chart .gridlabel { position: absolute; left: 0; font-size: 20px; color: var(--muted); transform: translateY(-34px); letter-spacing: .06em; }
+.s-chart .barcol { position: absolute; bottom: 0; }
+.s-chart .bar { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bar); border-radius: 14px 14px 0 0; transform-origin: 50% 100%; }
+.s-chart .bar.hi { background: var(--bar-hi); }
+.s-chart .val { position: absolute; left: -60px; right: -60px; text-align: center; font-size: 60px; white-space: nowrap; transform-origin: 50% 100%; }
+.s-chart .val small { font: 600 22px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-left: 10px; color: var(--muted); }
+.s-chart .xl { position: absolute; left: -60px; right: -60px; bottom: -58px; text-align: center; font-size: 26px; letter-spacing: .06em; white-space: nowrap; }
+.s-chart .source { position: absolute; left: 96px; bottom: 40px; font-size: 19px; color: var(--muted); letter-spacing: .08em; }
+.s-chart .note { position: absolute; font: 700 40px/1.3 var(--font); font-variation-settings: "wdth" 88; background: var(--ink); color: var(--paper); padding: 14px 28px 9px; border-radius: 16px; max-width: 1150px; width: max-content; transform-origin: 0% 100%; }
+.s-chart .note b { color: var(--hi-ink); font-weight: 800; }
+.s-chart svg.over { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.s-chart .dotlabel { position: absolute; font-size: 44px; white-space: nowrap; transform: translate(-50%, -100%); }
+
+/* =====================================================================
+   Scene: map
+   ===================================================================== */
+.s-map .copy { position: absolute; left: 96px; top: 0; width: 800px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+.s-map .copy h2 { font-size: 150px; }
+.s-map .copy .sub { margin-top: 40px; font-size: 46px; color: var(--muted); width: 700px; }
+.s-map .mapbox { position: absolute; will-change: transform; }
+.s-map .mapbox svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.s-map .grat { font: 600 17px var(--mono); fill: var(--muted); opacity: .75; letter-spacing: .08em; }
+.s-map .pinlabel { position: absolute; font-size: 21px; white-space: nowrap; color: var(--fg); letter-spacing: .1em; }
+
+/* =====================================================================
+   Scene: kinetic
+   ===================================================================== */
+.s-kinetic .big { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font-size: 400px; line-height: 1; margin-top: -215px; white-space: nowrap; will-change: transform; }
+.s-kinetic .blob { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: var(--surface); }
+.s-kinetic .row { position: absolute; left: 96px; right: 96px; top: 250px; display: flex; justify-content: center; align-items: center; gap: 26px; }
+.s-kinetic .row .chip { font-size: 30px; border: 4px solid var(--fg); border-radius: 999px; padding: 14px 28px 11px; white-space: nowrap; will-change: transform; letter-spacing: .1em; }
+.s-kinetic .row .chip.last { background: var(--fg); color: var(--bg); }
+.s-kinetic .row svg { width: 34px; height: 34px; flex: none; }
+.s-kinetic .tagline { position: absolute; left: 96px; right: 96px; top: 400px; text-align: center; font-size: 196px; }
+.s-kinetic .foot { position: absolute; left: 0; right: 0; bottom: 150px; text-align: center; font-size: 24px; }
+
+/* =====================================================================
+   Scene: image (full-bleed picture with slow zoom and a caption card)
+   ===================================================================== */
+.s-image .pic { position: absolute; inset: 0; background-size: cover; background-position: center; will-change: transform; }
+.s-image .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--ink) 82%, transparent) 100%); }
+.s-image .card { position: absolute; left: 96px; bottom: 120px; max-width: 1400px; color: var(--paper); }
+.s-image .card h2 { font-size: 110px; }
+.s-image .card .sub { margin-top: 18px; font-size: 40px; opacity: .9; }
+.s-image .pic.missing { background: var(--bg); }
+.s-image .credit { position: absolute; right: 96px; bottom: 40px; font-size: 18px; color: var(--paper); opacity: .7; }
+
+/* =====================================================================
+   Thumbnail (1280x720)
+   ===================================================================== */
+#thumb { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--ink); color: var(--paper); }
+#thumb .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, color-mix(in srgb, var(--muted-ink) 20%, transparent) 2px, transparent 2.6px); background-size: 40px 40px; }
+#thumb .slab { position: absolute; right: -160px; top: -120px; width: 760px; height: 1000px; background: var(--ink-2); transform: rotate(12deg); }
+#thumb .title { position: absolute; left: 56px; top: 0; height: 720px; width: 760px; display: flex; flex-direction: column; justify-content: center; }
+#thumb .title .line { font-size: 170px; line-height: 0.9; white-space: nowrap; font-variation-settings: "wdth" 75; letter-spacing: -0.01em; text-transform: uppercase; }
+#thumb .title .line .box { background: var(--accent); color: var(--ink); padding: 0.08em 0.12em 0; margin-left: -0.12em; display: inline-block; border-radius: 10px; }
+.nolatin #thumb .title .line { line-height: 1.16; letter-spacing: 0; }
+.nolatin #thumb .title .line .box { padding: 0.07em 0.12em 0.12em; line-height: 1; }
+#thumb .kick { position: absolute; left: 60px; top: 44px; font-size: 22px; color: var(--accent); display: flex; align-items: center; gap: 12px; }
+#thumb .kick i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: block; }
+#thumb svg.art { position: absolute; right: 0; top: 0; width: 560px; height: 720px; overflow: visible; }

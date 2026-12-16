@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "slug": "selftest-hindi",
+    "title": "Renderer self-test: Hindi text, line chart, burnt-in captions, per-scene audio",
+    "series": "सेल्फ़-टेस्ट",
+    "lang": "hi",
+    "fps": 30,
+    "burnCaptions": true,
+    "transition": {
+      "type": "fade",
+      "duration": 0.4
+    }
+  },
+  "thumbnail": {
+    "kicker": "सेल्फ़-टेस्ट",
+    "lines": [
+      "UPI से पैसा",
+      "कैसे *पहुँचता* है"
+    ],
+    "art": {
+      "type": "icon",
+      "icon": "rupee"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hi-title",
+      "type": "title",
+      "bg": "ink",
+      "audio": "audio/tone-1.wav",
+      "kicker": "भुगतान, आसान भाषा में",
+      "title": "UPI भुगतान कुछ ही *सेकंड* में कैसे पहुँचता है",
+      "sub": "यह टेस्ट क्लिप है: आवाज़ की जगह एक टोन बज रही है।",
+      "motif": {
+        "type": "rings"
+      },
+      "narration": "UPI भुगतान कुछ ही सेकंड में कैसे पहुँचता है?"
+    },
+    {
+      "id": "hi-phone",
+      "type": "phone",
+      "bg": "paper",
+      "audio": "audio/tone-2.wav",
+      "heading": "शुरुआत *आपके फ़ोन* से",
+      "steps": [
+        {
+          "screen": "scan",
+          "label": "दुकान का QR कोड स्कैन करें",
+          "header": "स्कैन करें",
+          "hint": "कोई भी UPI QR"
+        },
+        {
+          "screen": "amount",
+          "label": "रकम डालें",
+          "value": "₹120",
+          "payee": "दुकान",
+          "header": "भुगतान"
+        },
+        {
+          "screen": "pin",
+          "label": "अपना UPI पिन डालें",
+          "digits": 6,
+          "header": "UPI पिन",
+          "hint": "UPI पिन डालें"
+        },
+        {
+          "screen": "done",
+          "label": "भुगतान पूरा",
+          "title": "हो गया",
+          "value": "₹120"
+        }
+      ],
+      "narration": "आप QR कोड स्कैन करते हैं, रकम डालते हैं और अपना UPI पिन डालते हैं। फिर भुगतान पूरा हो जाता है।"
+    },
+    {
+      "id": "hi-line",
+      "type": "chart",
+      "bg": "ink",
+      "duration": 4.5,
+      "transition": {
+        "type": "pushup",
+        "duration": 0.5
+      },
+      "chart": "line",
+      "heading": "हर साल *और ज़्यादा*",
+      "sub": "हर वित्त वर्ष में UPI लेन-देन, करोड़ में",
+      "data": [
+        {
+          "label": "2021-22",
+          "value": 4595.61
+        },
+        {
+          "label": "2022-23",
+          "value": 8371.44
+        },
+        {
+          "label": "2023-24",
+          "value": 13112.95
+        },
+        {
+          "label": "2024-25",
+          "value": 18586.6
+        },
+        {
+          "label": "2025-26",
+          "value": 24161.69
+        }
+      ],
+      "source": "स्रोत: भारतीय रिज़र्व बैंक, Payment System Indicators (अनंतिम आँकड़े)",
+      "captions": [
+        {
+          "start": 0.3,
+          "end": 2.2,
+          "text": "RBI के आँकड़े: UPI लेन-देन हर साल बढ़े हैं।"
+        },
+        {
+          "start": 2.3,
+          "end": 4.3,
+          "text": "चार साल में पाँच गुना से ज़्यादा।"
+        }
+      ]
+    },
+    {
+      "id": "hi-recap",
+      "type": "kinetic",
+      "bg": "accent",
+      "duration": 3.6,
+      "transition": {
+        "type": "wipe",
+        "duration": 0.5
+      },
+      "words": [
+        "स्कैन.",
+        "रूट.",
+        "डेबिट.",
+        "क्रेडिट.",
+        "पूरा."
+      ],
+      "tagline": "यही है एक *UPI भुगतान*"
+    }
+  ]
+}

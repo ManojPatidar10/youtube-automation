@@ -1,0 +1,127 @@
+{
+ "meta": {
+  "slug": "ch1-test",
+  "channel": "ch1",
+  "lang": "hi",
+  "series": "पन्ना नंबर",
+  "burnCaptions": true
+ },
+ "scenes": [
+  {
+   "id": "ledger",
+   "type": "ledger",
+   "audio": "audio/ledger.wav",
+   "minDuration": 4.6,
+   "heading": "एक ई-टिकट का हिसाब, *2023-24*",
+   "unit": "₹ प्रति टिकट · हमारा हिसाब",
+   "rows": [
+    {
+     "label": "कमाई",
+     "page": "पृ. 111",
+     "value": 28.6,
+     "at": "s0"
+    },
+    {
+     "label": "ख़र्च (कमाई − मुनाफ़ा)",
+     "value": 5.03,
+     "kind": "less",
+     "at": "s0+1.2"
+    },
+    {
+     "label": "सेगमेंट मुनाफ़ा",
+     "page": "पृ. 111",
+     "value": 23.57,
+     "kind": "total",
+     "at": "s1"
+    }
+   ],
+   "decimals": 2,
+   "marginNote": {
+    "text": "प्रति टिकट आँकड़े रिपोर्ट में नहीं छपे: हमारी गणना",
+    "at": "s1"
+   },
+   "stamp": {
+    "text": "स्रोत: वार्षिक रिपोर्ट 2023-24, पृ. 111",
+    "at": "s1+0.6"
+   },
+   "source": "IRCTC वार्षिक रिपोर्ट 2023-24, पृ. 111 और 24-25 · ₹1,295.31 करोड़ ÷ 4,529.83 लाख टिकट"
+  },
+  {
+   "id": "citation",
+   "type": "citation",
+   "bg": "ink",
+   "duration": 3.3,
+   "doc": "वार्षिक रिपोर्ट 2023-24",
+   "page": "पृ. 106",
+   "lines": [
+    "Risk factors (re-typeset):",
+    "“Any policy modification or unfavourable Ministry of",
+    "Railways choice could have a detrimental effect",
+    "on IRCTC's earnings”"
+   ],
+   "underline": [
+    2
+   ]
+  },
+  {
+   "id": "compare",
+   "type": "compare",
+   "duration": 2.9,
+   "heading": "इंटरनेट टिकटिंग: *दो साल*",
+   "columns": [
+    "2022-23",
+    "2023-24"
+   ],
+   "rows": [
+    {
+     "label": "सेगमेंट कमाई, ₹ करोड़",
+     "note": "पृ. 111",
+     "values": [
+      1198.03,
+      1295.31
+     ],
+     "decimals": 2,
+     "hi": 1
+    },
+    {
+     "label": "ऑनलाइन टिकट, लाख",
+     "note": "पृ. 24-25",
+     "values": [
+      "नहीं मिला",
+      4529.83
+     ],
+     "decimals": 2
+    }
+   ],
+   "marginNote": "FY23 टिकट संख्या नहीं मिली",
+   "source": "IRCTC वार्षिक रिपोर्ट 2023-24"
+  },
+  {
+   "id": "chart",
+   "type": "chart",
+   "chart": "bar",
+   "duration": 2.6,
+   "heading": "हर ₹100 कमाई पर *सेगमेंट नतीजा*",
+   "sub": "2025-26, रुपये · हमारा हिसाब: नतीजा ÷ कमाई",
+   "data": [
+    {
+     "label": "कैटरिंग",
+     "value": 10.4
+    },
+    {
+     "label": "इंटरनेट टिकटिंग",
+     "value": 82.6
+    }
+   ],
+   "decimals": 1,
+   "highlight": 1,
+   "stamp": {
+    "text": "NSE फ़ाइलिंग, 26 मई 2026",
+    "at": 1.6,
+    "x": 300,
+    "y": 470
+   },
+   "source": "IRCTC नतीजे, NSE फ़ाइलिंग 26 मई 2026 · हमारा हिसाब"
+  }
+ ]
+}
