@@ -1,0 +1,1096 @@
+{
+ "meta": {
+  "slug": "ch4-ep001-totp",
+  "title": "How does an authenticator app work with no internet?",
+  "series": "Raw Output",
+  "lang": "en",
+  "fps": 30,
+  "transition": {
+   "type": "wipe",
+   "duration": 0.5
+  },
+  "theme": {
+   "ink": "#0A0E0F",
+   "ink-2": "#121A1B",
+   "ink-3": "#22302F",
+   "paper": "#E6EFED",
+   "paper-2": "#C5D3D0",
+   "accent": "#2BF0B4",
+   "accent-2": "#077A5A",
+   "ok": "#2BF0B4",
+   "muted-ink": "#8A9C99",
+   "muted-paper": "#4B5B58"
+  },
+  "estimated_narration_seconds": 586.8,
+  "estimated_narration_words": 1467,
+  "timing_note": "Durations estimated at 150 words per minute from narration word counts. Replace with per-scene audio clips (\"audio\" field) once Sarvam narration exists."
+ },
+ "audio": {},
+ "thumbnail": {
+  "kicker": "Built from the spec",
+  "lines": [
+   "No internet.",
+   "Same",
+   "*code*"
+  ],
+  "art": {
+   "type": "route",
+   "icons": [
+    "phone",
+    "server"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "hook-signin",
+   "type": "flow",
+   "bg": "ink",
+   "heading": "A six-digit code, *every 30 seconds*",
+   "nodes": [
+    {
+     "id": "phone",
+     "label": "Your phone",
+     "sub": "shows 198885",
+     "icon": "phone",
+     "x": 0.2,
+     "y": 0.5,
+     "big": true
+    },
+    {
+     "id": "site",
+     "label": "Website",
+     "sub": "Enter code: ______",
+     "icon": "server",
+     "x": 0.8,
+     "y": 0.5,
+     "big": true
+    }
+   ],
+   "edges": [
+    [
+     "phone",
+     "site"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "The site asks for a six-digit code",
+     "paths": [],
+     "badge": {
+      "node": "site",
+      "text": "6 digits",
+      "tone": "ok"
+     }
+    },
+    {
+     "text": "Defaults: 6 digits, a new code every 30 s (Key Uri Format; RFC 6238 s.4)",
+     "paths": [
+      [
+       "phone",
+       "site"
+      ]
+     ],
+     "badge": {
+      "node": "phone",
+      "text": "198885",
+      "tone": "ok"
+     }
+    },
+    {
+     "text": "Accepted. How did the website know?",
+     "paths": [],
+     "check": [
+      "site"
+     ]
+    }
+   ],
+   "duration": 8.0,
+   "diagram": "Own flow diagram (no phone UI, no app branding): website node asks for a six-digit code, phone node shows 198885, the code travels to the website and is accepted; a '?' badge on the website asks how it knew. Caption cites the defaults.",
+   "narration": "Your authenticator app shows six digits that change every thirty seconds. How does the website know which code you see?"
+  },
+  {
+   "id": "hook-question",
+   "type": "title",
+   "bg": "ink",
+   "kicker": "What you will see",
+   "title": "Built from the spec. *Run offline.* Checked.",
+   "sub": "RFC 6238 · RFC 4226 · RFC 2104 · FIPS 180-4 · published test values",
+   "motif": {
+    "type": "route",
+    "icons": [
+     "phone",
+     "clock",
+     "server"
+    ]
+   },
+   "duration": 10.0,
+   "transition": {
+    "type": "push",
+    "duration": 0.5
+   },
+   "diagram": "Title card spelling out the promise: built from the specs, run offline, checked against published test values.",
+   "narration": "We built one from the standards, ran it offline, and checked it against their published test values. Every step, and every mismatch, is on screen."
+  },
+  {
+   "id": "three-options",
+   "type": "title",
+   "bg": "ink",
+   "kicker": "// where does the code come from?",
+   "title": "Sent? Fetched? *Computed?*",
+   "sub": "The answer is in RFC 6238, TOTP: Time-Based One-Time Password Algorithm",
+   "motif": null,
+   "duration": 18.0,
+   "transition": {
+    "type": "pushup",
+    "duration": 0.5
+   },
+   "diagram": "Title card (brand: title scene for the everyday question, no motif): three candidate answers, posed as questions only. No misconception attributed to anyone.",
+   "narration": "Where could the code come from? It could be sent to your phone. Your phone could fetch it. Or your phone could work it out by itself. The specification answers this directly. It is RFC sixty-two thirty-eight, the Time-Based One-Time Password algorithm, known as T-O-T-P."
+  },
+  {
+   "id": "clause-r1-r2",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/clause-rfc6238-s3.png",
+   "heading": "RFC 6238, Section 3: *R1 and R2*",
+   "sub": "Prover and verifier \"MUST know or be able to derive the current Unix time\" and \"MUST either share the same secret or the knowledge of a secret transformation to generate a shared secret.\"",
+   "credit": "Quoted from RFC 6238 (IETF, 2011), Section 3, p.3. Typeset by us.",
+   "zoom": 1.04,
+   "duration": 33.6,
+   "transition": {
+    "type": "fade",
+    "duration": 0.5
+   },
+   "diagram": "Clause on screen, typeset by us (not a screenshot): RFC 6238 Section 3, R1 and R2, quoted as in fact pack claim 2. Highlight 'current Unix time' and 'same secret'.",
+   "narration": "Section three lists its requirements. The phone, which the RFC calls the prover, and the website, which it calls the verifier, must both know or be able to work out the current Unix time, a count of seconds we come back to in step two. And they must share the same secret. That is the answer in two lines: a shared secret and a shared clock. The requirements ask for those two things, not for a connection at the moment a code is made."
+  },
+  {
+   "id": "hotp-block",
+   "type": "flow",
+   "bg": "paper",
+   "heading": "TOTP is HOTP with a *clock for a counter*",
+   "nodes": [
+    {
+     "id": "k",
+     "label": "Secret K",
+     "sub": "unique per prover",
+     "icon": "lock",
+     "x": 0.18,
+     "y": 0.36
+    },
+    {
+     "id": "c",
+     "label": "Counter C",
+     "sub": "8 bytes",
+     "icon": "doc",
+     "x": 0.18,
+     "y": 0.66
+    },
+    {
+     "id": "hotp",
+     "label": "HOTP(K, C)",
+     "sub": "RFC 4226",
+     "icon": "hub",
+     "x": 0.52,
+     "y": 0.5,
+     "big": true
+    },
+    {
+     "id": "code",
+     "label": "Code",
+     "sub": "6 digits",
+     "icon": "check",
+     "x": 0.84,
+     "y": 0.5
+    }
+   ],
+   "edges": [
+    [
+     "k",
+     "hotp"
+    ],
+    [
+     "c",
+     "hotp"
+    ],
+    [
+     "hotp",
+     "code"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "RFC 6238 R3: TOTP MUST use HOTP as its building block",
+     "paths": [
+      [
+       "k",
+       "hotp"
+      ]
+     ]
+    },
+    {
+     "text": "HOTP mixes a secret with a counter",
+     "paths": [
+      [
+       "c",
+       "hotp"
+      ],
+      [
+       "hotp",
+       "code"
+      ]
+     ]
+    },
+    {
+     "text": "TOTP: the counter is T = floor(Unix time / 30)",
+     "paths": [
+      [
+       "c",
+       "hotp",
+       "code"
+      ]
+     ],
+     "badge": {
+      "node": "c",
+      "text": "T = ⌊t / 30⌋",
+      "tone": "ok"
+     }
+    }
+   ],
+   "duration": 35.6,
+   "transition": {
+    "type": "zoom",
+    "duration": 0.5
+   },
+   "diagram": "Flow diagram: HOTP box takes Secret and Counter; then the Counter input is replaced by Clock ÷ 30.",
+   "narration": "The same section says the algorithm must use an older standard, H-O-T-P, from RFC forty-two twenty-six, as its building block, and that every phone must have its own unique secret. H-O-T-P makes a code from a secret and a counter. T-O-T-P adds one idea: build the counter from the clock. So here is the plan. We follow one code through four steps, using the standards' own definitions. Then we run our own code against the standards' own test tables, and show where it matched and where it did not."
+  },
+  {
+   "id": "step1-setup",
+   "type": "flow",
+   "bg": "ink",
+   "heading": "Step 1: one secret, *two copies*",
+   "nodes": [
+    {
+     "id": "qr",
+     "label": "QR code",
+     "sub": "otpauth://totp/…?secret=…",
+     "icon": "doc",
+     "x": 0.5,
+     "y": 0.3,
+     "big": true
+    },
+    {
+     "id": "phone",
+     "label": "Your phone",
+     "sub": "stores the secret",
+     "icon": "phone",
+     "x": 0.2,
+     "y": 0.66
+    },
+    {
+     "id": "server",
+     "label": "Website",
+     "sub": "keeps its copy",
+     "icon": "server",
+     "x": 0.8,
+     "y": 0.66
+    }
+   ],
+   "edges": [
+    [
+     "qr",
+     "phone"
+    ],
+    [
+     "qr",
+     "server"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "The QR code carries the secret in Base32",
+     "paths": [
+      [
+       "qr",
+       "phone"
+      ]
+     ]
+    },
+    {
+     "text": "The website keeps the same secret",
+     "paths": [
+      [
+       "qr",
+       "server"
+      ]
+     ],
+     "badge": {
+      "node": "server",
+      "text": "same secret",
+      "tone": "ok"
+     }
+    },
+    {
+     "text": "After setup: no more contact needed to make a code",
+     "paths": [],
+     "check": [
+      "phone",
+      "server"
+     ]
+    }
+   ],
+   "duration": 24.8,
+   "transition": {
+    "type": "wipe",
+    "duration": 0.5
+   },
+   "diagram": "Own diagram: QR code on a laptop; arrow 'same secret' to a phone vault and to a server vault; then the link is crossed out: 'no more contact needed'.",
+   "narration": "Step one happens once, at setup. The website shows a QR code. Inside it is a short address that starts with O-T-P auth, colon, slash, slash, T-O-T-P, and carries a secret written in Base thirty-two. The phone turns those characters back into raw bytes and stores them. The website keeps its own copy. From then on, both sides hold the same secret."
+  },
+  {
+   "id": "step1-base32",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/base32-decode.png",
+   "heading": "Base32: *8 characters → 5 bytes*",
+   "sub": "JBSWY3DP EHPK3PXP  →  48 65 6c 6c 6f 21 | de ad be ef  =  \"Hello!\" + 0xDEADBEEF",
+   "credit": "RFC 4648 s.6 · Key Uri Format wiki example · raw_output.txt s.3",
+   "zoom": 1.03,
+   "duration": 28.4,
+   "transition": {
+    "type": "push",
+    "duration": 0.5
+   },
+   "diagram": "Own diagram: the 16 characters JBSWY3DPEHPK3PXP split into two groups of 8, each group becoming 5 bytes: 48 65 6c 6c 6f | 21 de ad be ef; then 'H e l l o !' and 'DE AD BE EF' labelled. Alphabet strip A–Z 2–7 above.",
+   "narration": "Base thirty-two uses the letters A to Z and the digits two to seven, and every five bytes become eight characters. For our demonstration we use the example secret printed on the Google Authenticator wiki page that documents this address format. Decoded, its sixteen characters become ten bytes: the word Hello, an exclamation mark, then four bytes that read dead beef in hexadecimal. It is a public example, not anyone's account."
+  },
+  {
+   "id": "step2-counter",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/counter-numberline.png",
+   "heading": "Step 2: the clock becomes *a counter*",
+   "sub": "t = 1797422407  →  T = ⌊t / 30⌋ = 59914080  →  00 00 00 00 03 92 37 60",
+   "credit": "RFC 6238 s.4.2 (X = 30, T0 = 0). Values: raw_output.txt section 7.",
+   "zoom": 1.03,
+   "duration": 44.0,
+   "transition": {
+    "type": "pushup",
+    "duration": 0.5
+   },
+   "diagram": "Own diagram: number line of seconds cut into 30-second blocks, each numbered; 'now' (2026-12-16 12:00:07 UTC) falls in block 59,914,080; under it the 8 bytes 00 00 00 00 03 92 37 60.",
+   "narration": "Step two turns the clock into a counter. Take Unix time, the number of seconds since midnight U-T-C on the first of January, nineteen seventy. Divide it by thirty, the default step, and drop the remainder. The result, called T, counts the thirty-second steps since then. For our worked example we fixed the time at seven seconds past noon, U-T-C, on the sixteenth of December, twenty twenty-six. That gives a T of fifty-nine million, nine hundred and fourteen thousand and eighty. H-O-T-P wants the counter as eight bytes, so it is written out in hexadecimal, with leading zeros. Any device that reads the same clock lands in the same step."
+  },
+  {
+   "id": "step3-hmac",
+   "type": "flow",
+   "bg": "paper",
+   "heading": "Step 3: HMAC-SHA-1, *two passes*",
+   "nodes": [
+    {
+     "id": "ki",
+     "label": "K ⊕ ipad",
+     "sub": "ipad = 0x36 × 64",
+     "icon": "lock",
+     "x": 0.17,
+     "y": 0.33
+    },
+    {
+     "id": "t",
+     "label": "Counter T",
+     "sub": "00 00 00 00 03 92 37 60",
+     "icon": "clock",
+     "x": 0.19,
+     "y": 0.67
+    },
+    {
+     "id": "inner",
+     "label": "SHA-1 (inner)",
+     "sub": "hash 1",
+     "icon": "hub",
+     "x": 0.4,
+     "y": 0.5
+    },
+    {
+     "id": "ko",
+     "label": "K ⊕ opad",
+     "sub": "opad = 0x5C × 64",
+     "icon": "lock",
+     "x": 0.4,
+     "y": 0.2
+    },
+    {
+     "id": "outer",
+     "label": "SHA-1 (outer)",
+     "sub": "hash 2",
+     "icon": "hub",
+     "x": 0.62,
+     "y": 0.5
+    },
+    {
+     "id": "out",
+     "label": "20 bytes",
+     "sub": "3df7f4…f99038",
+     "icon": "doc",
+     "x": 0.83,
+     "y": 0.5
+    }
+   ],
+   "edges": [
+    [
+     "ki",
+     "inner"
+    ],
+    [
+     "t",
+     "inner"
+    ],
+    [
+     "inner",
+     "outer"
+    ],
+    [
+     "ko",
+     "outer"
+    ],
+    [
+     "outer",
+     "out"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Inner: hash (K ⊕ 0x36…) followed by the counter",
+     "paths": [
+      [
+       "ki",
+       "inner"
+      ],
+      [
+       "t",
+       "inner"
+      ]
+     ]
+    },
+    {
+     "text": "Outer: hash (K ⊕ 0x5C…) followed by the inner result",
+     "paths": [
+      [
+       "ko",
+       "outer"
+      ],
+      [
+       "inner",
+       "outer"
+      ]
+     ]
+    },
+    {
+     "text": "HMAC = H(K ⊕ opad, H(K ⊕ ipad, text))  (RFC 2104 s.2)",
+     "paths": [
+      [
+       "outer",
+       "out"
+      ]
+     ],
+     "badge": {
+      "node": "out",
+      "text": "20 bytes",
+      "tone": "ok"
+     }
+    }
+   ],
+   "duration": 48.0,
+   "transition": {
+    "type": "fade",
+    "duration": 0.5
+   },
+   "diagram": "Own diagram: two stacked hash boxes (inner, outer) with ipad 0x36 and opad 0x5C labels feeding a 20-cell byte strip.",
+   "narration": "Step three mixes the secret with the counter, using H-MAC, defined in RFC twenty-one oh four, here built on the hash function SHA one. H-MAC is a keyed hash: the secret key goes into the hash along with the message, which here is the counter. It runs the hash twice. First the key is padded to sixty-four bytes, and every byte is combined, by exclusive or, a bit-by-bit mix, with hex three six. That block is hashed together with the counter. Then the key is combined with hex five C instead, and hashed together with the result of the first pass. For our example the output is twenty bytes, starting three D, F seven, and ending nine zero, three eight."
+  },
+  {
+   "id": "step4-truncate",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/truncation-strip.png",
+   "heading": "Step 4: dynamic truncation → *198885*",
+   "sub": "last byte 0x38 → offset 8 → e9 b0 de 25 → drop top bit → 1773198885 → mod 10^6 → 198885",
+   "credit": "RFC 4226 s.5.3. Values: raw_output.txt sections 7 and 8.",
+   "zoom": 1.04,
+   "duration": 52.0,
+   "transition": {
+    "type": "zoom",
+    "duration": 0.5
+   },
+   "diagram": "Own diagram: the 20-cell byte strip with the last cell (38) highlighted, an arrow to cell 8, a 4-cell window e9 b0 de 25 lit up, top bit masked, then 1773198885 with its last six digits boxed: 198885.",
+   "narration": "Step four cuts twenty bytes down to six digits. RFC forty-two twenty-six calls this dynamic truncation. Look at the last byte. Its low four bits give a starting position. Here the last byte is three eight, whose low four bits make eight, so we start at byte eight, counting from zero. Read four bytes from there: E nine, B zero, D E, two five. Drop the top bit, which leaves a thirty-one-bit number. The RFC gives the reason: to avoid confusion about signed and unsigned arithmetic. Divide that number by one million and keep the remainder, which is its last six digits: one nine eight, eight eight five. That is the code. Thirty seconds later, T goes up by one, and the code becomes six seven six, eight four eight."
+  },
+  {
+   "id": "verifier",
+   "type": "flow",
+   "bg": "paper",
+   "heading": "The website checks *the same way*",
+   "nodes": [
+    {
+     "id": "phone",
+     "label": "Phone",
+     "sub": "secret + clock",
+     "icon": "phone",
+     "x": 0.18,
+     "y": 0.5
+    },
+    {
+     "id": "prev",
+     "label": "Step T−1",
+     "sub": "also accepted",
+     "icon": "clock",
+     "x": 0.5,
+     "y": 0.3
+    },
+    {
+     "id": "cur",
+     "label": "Step T",
+     "sub": "current",
+     "icon": "clock",
+     "x": 0.5,
+     "y": 0.7
+    },
+    {
+     "id": "server",
+     "label": "Website",
+     "sub": "secret + clock",
+     "icon": "server",
+     "x": 0.82,
+     "y": 0.5
+    }
+   ],
+   "edges": [
+    [
+     "phone",
+     "cur"
+    ],
+    [
+     "cur",
+     "server"
+    ],
+    [
+     "prev",
+     "server"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Same secret, same clock, same arithmetic",
+     "paths": [
+      [
+       "phone",
+       "cur",
+       "server"
+      ]
+     ]
+    },
+    {
+     "text": "At most one step back for network delay (RFC 6238 s.5.2)",
+     "paths": [
+      [
+       "prev",
+       "server"
+      ]
+     ],
+     "badge": {
+      "node": "prev",
+      "text": "window",
+      "tone": "ok"
+     }
+    },
+    {
+     "text": "An accepted code is not accepted twice (RFC 6238 s.5.2)",
+     "paths": [],
+     "check": [
+      "server"
+     ]
+    }
+   ],
+   "duration": 35.6,
+   "transition": {
+    "type": "wipe",
+    "duration": 0.5
+   },
+   "diagram": "Own diagram: timeline with the current step and the previous step shaded green at the verifier; a used code is struck through.",
+   "narration": "The website does exactly the same arithmetic, with its own copy of the secret and its own clock. Because a code takes a moment to type and send, the specification lets the verifier accept the previous step as well: at most one step for network delay. And once a code has been accepted, the verifier must not accept it a second time. So, four steps: a shared secret, a clock turned into a counter, H-MAC, and truncation, with no message between phone and website while the code is made."
+  },
+  {
+   "id": "exp-build",
+   "type": "flow",
+   "bg": "ink",
+   "heading": "Written from the specs. *No crypto library.*",
+   "nodes": [
+    {
+     "id": "sha",
+     "label": "SHA-1 / 256 / 512",
+     "sub": "FIPS 180-4",
+     "icon": "hub",
+     "x": 0.2,
+     "y": 0.5
+    },
+    {
+     "id": "hmac",
+     "label": "HMAC",
+     "sub": "RFC 2104",
+     "icon": "lock",
+     "x": 0.4,
+     "y": 0.5
+    },
+    {
+     "id": "hotp",
+     "label": "HOTP",
+     "sub": "RFC 4226",
+     "icon": "hub",
+     "x": 0.6,
+     "y": 0.5
+    },
+    {
+     "id": "b32",
+     "label": "Base32",
+     "sub": "RFC 4648",
+     "icon": "doc",
+     "x": 0.7,
+     "y": 0.31
+    },
+    {
+     "id": "totp",
+     "label": "TOTP",
+     "sub": "RFC 6238",
+     "icon": "clock",
+     "x": 0.84,
+     "y": 0.5,
+     "big": true
+    }
+   ],
+   "edges": [
+    [
+     "sha",
+     "hmac"
+    ],
+    [
+     "hmac",
+     "hotp"
+    ],
+    [
+     "hotp",
+     "totp"
+    ],
+    [
+     "b32",
+     "totp"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "$ python3 -I run_experiment.py  (plain Python integers and bytes)",
+     "paths": [
+      [
+       "sha",
+       "hmac",
+       "hotp",
+       "totp"
+      ]
+     ]
+    },
+    {
+     "text": "RFC 6238 App. A: the reference code takes HMAC from javax.crypto",
+     "paths": [
+      [
+       "b32",
+       "totp"
+      ]
+     ]
+    },
+    {
+     "text": "SHA-2 constants derived from primes: H256[0] = 6a09e667, as FIPS 180-4 prints",
+     "paths": [],
+     "badge": {
+      "node": "sha",
+      "text": "6a09e667",
+      "tone": "ok"
+     }
+    }
+   ],
+   "duration": 33.6,
+   "transition": {
+    "type": "push",
+    "duration": 0.5
+   },
+   "diagram": "Own flow diagram on ink: FIPS 180-4 feeds SHA-1/256/512, which feed HMAC (RFC 2104), then HOTP (RFC 4226), then TOTP (RFC 6238); Base32 (RFC 4648) feeds TOTP. Nodes light up as named. Captions carry the run command, the derived constant and the RFC's javax.crypto note.",
+   "narration": "Now the experiment. We wrote every piece in Python from the specifications, with plain integers and bytes and no cryptography library: three SHA hash functions from the NIST Secure Hash Standard, then H-MAC, Base thirty-two, H-O-T-P and T-O-T-P. The RFC's own reference code takes its H-MAC from Java's crypto library. We wanted to see every step. Even the SHA two constants are computed from prime numbers, as the standard defines them, and the first starting value came out as the one the standard prints."
+  },
+  {
+   "id": "exp-crosscheck",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/term-crosscheck.png",
+   "heading": "Cross-check against *Python's own libraries*",
+   "sub": "SHA1 303/303 · SHA256 303/303 · SHA512 303/303 · HMAC 100/100 each",
+   "credit": "Raw output: experiment/output/raw_output.txt, sections 1–2.",
+   "zoom": 1.02,
+   "duration": 18.4,
+   "transition": {
+    "type": "pushup",
+    "duration": 0.5
+   },
+   "diagram": "Raw terminal output on screen, verbatim from experiment/output/raw_output.txt sections 1 and 2 (see on-screen lines). Real output, set in JetBrains Mono, no edits.",
+   "onscreen_raw_output": [
+    "1. Hash functions written from FIPS 180-4, cross-checked against Python hashlib",
+    "  SHA1: 303/303 messages identical to hashlib",
+    "  SHA256: 303/303 messages identical to hashlib",
+    "  SHA512: 303/303 messages identical to hashlib",
+    "  derived constants: K256[0]=428a2f98 K256[63]=c67178f2 H256[0]=6a09e667 K512[0]=428a2f98d728ae22 H512[0]=6a09e667f3bcc908",
+    "2. HMAC from RFC 2104, cross-checked against Python hmac module",
+    "  HMAC-SHA1: 100/100 identical",
+    "  HMAC-SHA256: 100/100 identical",
+    "  HMAC-SHA512: 100/100 identical"
+   ],
+   "narration": "First, a cross-check against Python's built-in libraries. Our hash functions matched them on all three hundred and three test messages, and our H-MAC on a hundred out of a hundred. But the real test is the standards' own tables, and one of them did not match."
+  },
+  {
+   "id": "exp-spec-vectors",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/term-vectors.png",
+   "heading": "RFC test vectors: *all matched*",
+   "sub": "Base32 7/7 · RFC 4226 s.5.4 3/3 (offset 10, 50ef7f19, 872921) · Appendix D 40/40",
+   "credit": "Raw output: experiment/output/raw_output.txt, sections 3–5.",
+   "zoom": 1.02,
+   "duration": 13.6,
+   "transition": {
+    "type": "fade",
+    "duration": 0.5
+   },
+   "diagram": "Raw terminal output, verbatim from raw_output.txt sections 3, 4 and 5 (excerpt; scroll through Appendix D rows).",
+   "onscreen_raw_output": [
+    "  [MATCH] BASE32('foobar'): ours=MZXW6YTBOI====== spec=MZXW6YTBOI======",
+    "  [MATCH] Key-URI example decodes to b'Hello!'+DEADBEEF: ours=b'Hello!\\xde\\xad\\xbe\\xef' spec=b'Hello!\\xde\\xad\\xbe\\xef'",
+    "  [MATCH] offset: ours=10 spec=10",
+    "  [MATCH] 4 bytes (top bit masked): ours=50ef7f19 spec=50ef7f19",
+    "  [MATCH] 6-digit value: ours=872921 spec=872921",
+    "  [MATCH] count 0 HOTP: ours=755224 spec=755224",
+    "  [MATCH] count 9 HOTP: ours=520489 spec=520489"
+   ],
+   "narration": "Base thirty-two: seven of seven test vectors match. The worked example in RFC forty-two twenty-six: offset ten, and the code eight seven two, nine two one. Its Appendix D: forty values out of forty."
+  },
+  {
+   "id": "exp-mismatch",
+   "type": "chart",
+   "bg": "paper",
+   "chart": "bar",
+   "heading": "Appendix B with the *one secret the text names*",
+   "sub": "RFC 6238 Appendix B, 18 rows, secret \"12345678901234567890\" for every mode",
+   "data": [
+    {
+     "label": "Matched (all SHA1 rows)",
+     "value": 6
+    },
+    {
+     "label": "Did not match (SHA256, SHA512)",
+     "value": 12
+    }
+   ],
+   "decimals": 0,
+   "highlight": 1,
+   "note": "t=59 SHA256: ours *32247374*, table 46119246",
+   "source": "Raw output: experiment/output/raw_output.txt, section 6b",
+   "duration": 18.4,
+   "transition": {
+    "type": "zoom",
+    "duration": 0.5
+   },
+   "diagram": "Bar chart of Appendix B computed with the single 20-byte secret the RFC text names (raw_output.txt section 6b), then the raw DIFFERENT lines from section 6b in the note.",
+   "narration": "Then the T-O-T-P table, Appendix B of RFC sixty-two thirty-eight: eighteen rows, using SHA one, SHA two fifty-six and SHA five twelve. Here is the mismatch. With the one secret the RFC's text names, the six SHA one rows matched, and all twelve others did not."
+  },
+  {
+   "id": "exp-erratum",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/erratum-2866.png",
+   "heading": "Erratum 2866 (Verified): *longer seeds*",
+   "sub": "SHA256 seed: 32 bytes \"12345678901234567890123456789012\" · SHA512 seed: 64 bytes, same pattern → Appendix B 54/54",
+   "credit": "RFC Editor, Errata for RFC 6238, erratum 2866. Results: raw_output.txt section 6a.",
+   "zoom": 1.03,
+   "duration": 17.2,
+   "transition": {
+    "type": "wipe",
+    "duration": 0.5
+   },
+   "diagram": "Erratum 2866 summary typeset by us: status Verified, type Technical; 32-byte and 64-byte seeds. Then the section 6a lines turn green.",
+   "onscreen_raw_output": [
+    "  [MATCH] t=59 SHA256: ours=46119246 spec=46119246",
+    "  [MATCH] t=59 SHA512: ours=90693936 spec=90693936",
+    "  [MATCH] t=20000000000 SHA512: ours=47863826 spec=47863826"
+   ],
+   "narration": "The reason is a verified erratum, number twenty-eight sixty-six, on the RFC Editor's site: those rows need longer secrets, of thirty-two and sixty-four bytes. With them, all eighteen rows match: fifty-four values, counting the time, the counter and the code in each row."
+  },
+  {
+   "id": "exp-total",
+   "type": "chart",
+   "bg": "paper",
+   "chart": "bar",
+   "heading": "*105 of 105* published values matched",
+   "sub": "Comparisons against spec values, by source (with the erratum's seeds)",
+   "data": [
+    {
+     "label": "RFC 4648 + wiki (Base32)",
+     "value": 8
+    },
+    {
+     "label": "RFC 4226 s.5.4",
+     "value": 3
+    },
+    {
+     "label": "RFC 4226 App. D",
+     "value": 40
+    },
+    {
+     "label": "RFC 6238 App. B",
+     "value": 54
+    }
+   ],
+   "decimals": 0,
+   "highlight": 3,
+   "note": "105 matched, *0 did not*",
+   "source": "Raw output: experiment/output/raw_output.txt, TOTAL line; results.json",
+   "duration": 5.2,
+   "transition": {
+    "type": "push",
+    "duration": 0.5
+   },
+   "diagram": "Bar chart of every comparison against a published spec value, by source. Total 105 matched, 0 did not.",
+   "narration": "In total, one hundred and five published test values, and every one matched."
+  },
+  {
+   "id": "exp-offline",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/term-offline.png",
+   "heading": "No network. *Same code.*",
+   "sub": "Network is unreachable → 198885 · Node crypto → 198885 · PyOTP → 198885",
+   "credit": "Raw output: experiment/output/no_network_run.txt, node_crosscheck.txt, raw_output.txt section 10.",
+   "zoom": 1.02,
+   "duration": 23.6,
+   "transition": {
+    "type": "pushup",
+    "duration": 0.5
+   },
+   "diagram": "Raw output on screen, verbatim from no_network_run.txt and node_crosscheck.txt, plus the PyOTP lines from raw_output.txt section 10.",
+   "onscreen_raw_output": [
+    "network: unreachable -> [Errno 101] Network is unreachable",
+    "code with no network at t=1797422407: 198885",
+    "node crypto: T=59914080 hmac=3df7f498dc194bc7e9b0de2547ba046256f99038 offset=8 code=198885",
+    "  LIBRARY WARNING (InsecureSecretWarning): Loaded a 80-bit OTP secret. Use a secret of at least 128 bits.",
+    "  pyotp demo code 198885 vs ours 198885: same"
+   ],
+   "narration": "Now the question from the start. We ran the generator with no network route at all. The connection attempt failed, and the generator still printed one nine eight, eight eight five. Node J S, using its built-in crypto, gave the same code. So did the Python library Pie O-T-P, which warned that the example secret is only eighty bits."
+  },
+  {
+   "id": "exp-window",
+   "type": "image",
+   "bg": "ink",
+   "src": "assets/window-timeline.png",
+   "heading": "Our window: *current step + one back*",
+   "sub": "Made at +25 s: accepted up to 34 s later, rejected at 35 s · checked at +25 s: phone clock −40 s accepted · +20 s rejected",
+   "credit": "Raw output: experiment/output/raw_output.txt, section 9. Our validator only; not any real service.",
+   "zoom": 1.03,
+   "duration": 30.4,
+   "transition": {
+    "type": "fade",
+    "duration": 0.5
+   },
+   "diagram": "Own timeline diagram built from raw_output.txt section 9: code made at +25 s; green until +34 s, red from +35 s. Second row: phone clock −40 s accepted, +20 s rejected. Label: 'our validator: current step + one back'.",
+   "onscreen_raw_output": [
+    "  code made at boundary+25s, checked 34s later -> accepted at step offset -1",
+    "  code made at boundary+25s, checked 35s later -> REJECTED",
+    "  phone clock -40s -> accepted (offset -1)",
+    "  phone clock +20s -> REJECTED"
+   ],
+   "narration": "Last, the window. Our validator accepts the current step and one step back. A code made twenty-five seconds into a step was accepted up to thirty-four seconds later, and rejected at thirty-five. Then we checked at twenty-five seconds into a step with the phone's clock set wrong. Forty seconds slow, it passed. Twenty seconds fast, it failed, because our window only looks back. That is our choice of window, not a claim about any real website."
+  },
+  {
+   "id": "why-design",
+   "type": "flow",
+   "bg": "ink",
+   "heading": "Shared secret. Shared clock. *No connection.*",
+   "nodes": [
+    {
+     "id": "phone",
+     "label": "Phone",
+     "sub": "secret + clock",
+     "icon": "phone",
+     "x": 0.18,
+     "y": 0.5
+    },
+    {
+     "id": "code",
+     "label": "198885",
+     "sub": "same code on both sides",
+     "icon": "check",
+     "x": 0.5,
+     "y": 0.5,
+     "big": true
+    },
+    {
+     "id": "site",
+     "label": "Website",
+     "sub": "secret + clock",
+     "icon": "server",
+     "x": 0.82,
+     "y": 0.5
+    }
+   ],
+   "edges": [],
+   "steps": [
+    {
+     "text": "Each side computes the code on its own: no wire between them",
+     "paths": [],
+     "check": [
+      "phone",
+      "site"
+     ]
+    },
+    {
+     "text": "30 s: \"a balance between security and usability\" (RFC 6238 s.5.2)",
+     "paths": [],
+     "badge": {
+      "node": "code",
+      "text": "30 s",
+      "tone": "ok"
+     }
+    },
+    {
+     "text": "Longer step, longer window for an attacker (RFC 6238 s.5.2)",
+     "paths": []
+    }
+   ],
+   "duration": 22.4,
+   "transition": {
+    "type": "zoom",
+    "duration": 0.5
+   },
+   "diagram": "Own flow diagram on ink: phone and website each hold 'secret + clock', the same code sits between them, and no wire joins anything; then a '30 s' badge with the RFC 6238 s.5.2 phrase as caption.",
+   "narration": "Why build it this way? Once the secret is shared, two devices that agree on the time agree on the code, with no connection between them. And thirty seconds is a trade-off the RFC names directly: a balance between security and usability. The RFC also warns that a longer step gives an attacker a longer window."
+  },
+  {
+   "id": "where-fails",
+   "type": "flow",
+   "bg": "paper",
+   "heading": "Where it *fails*",
+   "nodes": [
+    {
+     "id": "clock",
+     "label": "Clocks",
+     "sub": "drift limit ≈ 89 s in RFC example",
+     "icon": "clock",
+     "x": 0.2,
+     "y": 0.45
+    },
+    {
+     "id": "secret",
+     "label": "Secret copy",
+     "sub": "server holds it too",
+     "icon": "lock",
+     "x": 0.5,
+     "y": 0.45
+    },
+    {
+     "id": "guess",
+     "label": "Guessing",
+     "sub": "throttle failed tries",
+     "icon": "user",
+     "x": 0.8,
+     "y": 0.45
+    }
+   ],
+   "edges": [
+    [
+     "clock",
+     "secret"
+    ],
+    [
+     "secret",
+     "guess"
+    ]
+   ],
+   "steps": [
+    {
+     "text": "RFC 6238 s.6: two steps back ≈ 89 s of drift",
+     "paths": [],
+     "badge": {
+      "node": "clock",
+      "text": "≈ 89 s",
+      "tone": "debit"
+     }
+    },
+    {
+     "text": "Anyone with a copy of the secret can make valid codes",
+     "paths": [
+      [
+       "clock",
+       "secret"
+      ]
+     ],
+     "badge": {
+      "node": "secret",
+      "text": "shared",
+      "tone": "debit"
+     }
+    },
+    {
+     "text": "RFC 4226 s.6, 7.3: brute force; servers should throttle",
+     "paths": [
+      [
+       "secret",
+       "guess"
+      ]
+     ],
+     "badge": {
+      "node": "guess",
+      "text": "≥ 6 digits",
+      "tone": "debit"
+     }
+    },
+    {
+     "text": "RFC 4226 R4, R6: code ≥ 6 digits; secret ≥ 128 bits (160 recommended); wiki example is 80",
+     "paths": [],
+     "check": [
+      "secret"
+     ]
+    }
+   ],
+   "duration": 53.6,
+   "transition": {
+    "type": "wipe",
+    "duration": 0.5
+   },
+   "diagram": "Flow diagram with three nodes lighting in turn: Clock, Secret copy, Guessing. Badges carry the spec numbers.",
+   "narration": "Where does it fail? First, clocks. In the RFC's example, a verifier that allows two steps back tolerates about eighty-nine seconds of drift, and it may record the drift it detects. Second, the secret. The website holds the same secret as your phone, so anyone who obtains a copy can make valid codes too. Third, guessing. RFC forty-two twenty-six says the best possible attack on the function is brute force, and the chance of success grows with the number of tries and the size of the window, so servers should limit failed attempts. Codes must be at least six digits, and secrets at least one hundred and twenty-eight bits, with one hundred and sixty recommended. The wiki's example secret is eighty bits, below that minimum, and that is the size Pie O-T-P's warning named."
+  },
+  {
+   "id": "outro",
+   "type": "title",
+   "bg": "ink",
+   "kicker": "Sources and code",
+   "title": "Run it *yourself*",
+   "sub": "RFC 6238 · RFC 4226 · RFC 2104 · RFC 4648 · FIPS 180-4 · erratum 2866 — links and code in the description. Narration: AI-generated voice.",
+   "motif": {
+    "type": "rings"
+   },
+   "duration": 12.4,
+   "transition": {
+    "type": "push",
+    "duration": 0.5
+   },
+   "diagram": "Title card. Sources pointer and AI-voice note shown on screen as text too.",
+   "narration": "The specifications, the erratum, our code and the raw output are all linked in the description, so you can run it yourself. The narration in this video is an AI-generated voice."
+  }
+ ]
+}

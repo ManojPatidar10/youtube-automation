@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="survey.css">
+<style>
+body{width:1280px;height:720px;position:relative}
+.k{position:absolute;left:70px;top:70px;font-weight:600;font-size:34px;color:var(--teal);letter-spacing:.02em}
+h1{position:absolute;left:66px;top:140px;width:640px;font-weight:700;font-size:84px;line-height:1.32;color:var(--ink)}
+h1 em{font-style:normal;color:var(--verm)}
+.grid{position:absolute;right:70px;top:90px;width:470px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid div{height:104px;border:4px solid var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:48px;color:var(--teal);background:rgba(255,255,255,.35)}
+.grid div.on{background:var(--verm);border-color:var(--verm);color:var(--sand)}
+.cap{position:absolute;right:70px;top:476px;width:470px;display:flex;justify-content:space-between;font-weight:600;font-size:34px;color:var(--muted);border-top:4px solid var(--ink);padding-top:10px}
+.foot{position:absolute;left:70px;bottom:56px;font-weight:600;font-size:32px;color:var(--ink);background:var(--sand);padding:6px 14px 2px;border-left:8px solid var(--teal)}
+</style></head><body>
+<div class="dots"></div>
+<div class="k">ज़िला-दर-ज़िला · स्कूल के आँकड़े</div>
+<h1 data-check="h1">कक्षा 10 के बाद लड़कियाँ <em>कहाँ</em> पढ़ती रहती हैं?</h1>
+<div class="grid">
+  <div>?</div><div>?</div><div class="on">?</div><div>?</div>
+  <div>?</div><div>?</div><div>?</div><div>?</div>
+  <div>?</div><div class="on">?</div><div>?</div><div>?</div>
+</div>
+<div class="cap"><span>कक्षा 10</span><span>→</span><span>कक्षा 11</span></div>
+<div class="foot">स्रोत: स्कूल शिक्षा के आँकड़े, वर्ष __</div>
+</body></html>

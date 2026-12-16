@@ -1,0 +1,41 @@
+{
+  "channel": "ch2",
+  "direction": "the survey sheet",
+  "usage": "Copy the object under \"theme\" into the storyboard's meta.theme. The renderer sets each key as a CSS variable (player/core.js). Poppins is NOT loaded by the renderer yet: studio.css only declares Anek and JetBrains Mono. The Video Engineer must add @font-face rules for the files listed, then set the 'font' key shown under fonts.css_vars.",
+  "theme": {
+    "ink": "#1F2A2C",
+    "ink-2": "#2B393C",
+    "ink-3": "#44575A",
+    "paper": "#EFE6D3",
+    "paper-2": "#E2D5BA",
+    "accent": "#4FB3A9",
+    "accent-2": "#D8432A",
+    "ok": "#0E6B6B",
+    "muted-ink": "#B7C2BF",
+    "muted-paper": "#5D5A4E"
+  },
+  "data_colours": {
+    "series_main": "#0E6B6B",
+    "series_highlight": "#D8432A",
+    "series_context": "#9FB9B4",
+    "axis_and_ticks": "#1F2A2C",
+    "dot_grid": "#C9BA98",
+    "rule": "vermilion marks only the one thing the narration is talking about; everything else is teal or context grey-teal"
+  },
+  "fonts": {
+    "files_dir": "channels/ch2/brand/fonts",
+    "all_text": {"family": "Poppins", "weights": [400, 500, 600, 700, 800], "scripts": ["devanagari", "latin"], "licence": "OFL-1.1", "source": "npm @fontsource/poppins 5.3.1"},
+    "css_vars": {"font": "\"Poppins\", \"Anek\", sans-serif", "mono": "\"Poppins\", \"Anek\", sans-serif"},
+    "numerals": "Western digits (0-9) on charts and axes, as channels.json asks; Devanagari for words",
+    "fallback_until_loaded": "Anek (renderer default)."
+  },
+  "scene_rules": {
+    "default_bg": "paper",
+    "bg_ink": "allowed for the method / limitations section only",
+    "bg_accent": "avoid: studio.css hard-codes amber surfaces for bg-accent scenes",
+    "transition": {"type": "wipe", "duration": 0.4},
+    "counter": false
+  },
+  "contrast_checked": {"ink on paper": 11.87, "teal on paper": 5.08, "vermilion on paper": 3.56, "muted-paper on paper": 5.57, "accent on ink": 5.86},
+  "contrast_rule": "Vermilion on sand is 3.56:1: use it for marks and text of 32px and larger only, never for small labels."
+}

@@ -1,0 +1,39 @@
+रात के दस बजे हैं, और सामने trigonometry का एक prove that question है। आखिरी line पता है, बीच के steps नहीं। तो इसके तीन marks, marking scheme में कितने टुकड़ों में बँटे हैं? पाँच official CBSE sample papers से हम दो पूरे solutions लिखकर दिखाएँगे कि scheme ये तीन marks कितने टुकड़ों में print करती है।
+
+पहले, ये topic कितना बड़ा है। हमने दो हज़ार बाईस-तेईस से दो हज़ार छब्बीस-सत्ताईस तक के पाँच Maths Standard sample papers का हर question tag किया, कुल एक सौ नब्बे questions। पाँचों papers में trigonometry के ठीक बारह marks हैं, अस्सी में से। और हर paper के Section C में trigonometry का तीन marks वाला एक question है, जिसमें prove करने वाला हिस्सा होता है। एक बात साफ़ रहे: ये गिनती CBSE के sample papers की है। कोई official बात ये नहीं कहती कि असली paper भी ऐसा ही होगा।
+
+अब, इस साल क्या बदला। Paper के design में कुछ नहीं। CBSE के notification में लिखा है कि session दो हज़ार छब्बीस-सत्ताईस के लिए question paper design और assessment pattern में कोई बदलाव नहीं है।
+
+पाँचों sample papers का ढाँचा एक जैसा है: अड़तीस questions, पाँच sections, कुल अस्सी marks। Section C में छह questions हैं, हर एक तीन marks का, और trigonometry का proof यहीं आता है। Curriculum भी trigonometry वाली unit को अस्सी में से बारह marks देता है। और identities पर syllabus की line साफ़ है: only simple identities to be given।
+
+जो बदला है, वो exam का ढाँचा है। अब दसवीं class में दो board exams हैं, और पहला exam सबके लिए ज़रूरी है। दूसरे exam में students Science, Maths, Social Science और languages में से तीन subjects तक अपना performance सुधार सकते हैं। और दूसरा exam उसी syllabus पर होता है जो उस साल के पहले exam का है।
+
+अब पहला पूरा solution। पहला question: दो हज़ार चौबीस-पच्चीस का sample paper, question twenty-nine, तीन marks। दिया है, cos theta plus sin theta equals one। Prove करना है, cos theta minus sin theta equals plus or minus one।
+
+Answer sheet पर पहली line। दोनों brackets के squares जोड़िए: cos theta plus sin theta का whole square, plus, cos theta minus sin theta का whole square। Expand करने पर बीच वाला term, two sin theta cos theta, एक में plus और दूसरे में minus आता है, तो दोनों कट जाते हैं। बचता है two into bracket, sin squared theta plus cos squared theta, bracket close। और sin squared theta plus cos squared theta one होता है, तो ये बनता है two। दूसरी line: दी हुई value रखिए। पहला bracket one है, तो उसका square भी one है। अब one plus, cos theta minus sin theta का whole square, equals two। तीसरी line: cos theta minus sin theta का whole square equals one। और चौथी line, ठीक वही जो सवाल ने माँगा: cos theta minus sin theta equals plus or minus one, hence proved। क्या दोनों signs सच में आते हैं? हाँ। Theta zero degree पर ये plus one है, और theta ninety degree पर minus one, और दोनों पर दी हुई condition भी सही बैठती है।
+
+अब marking scheme, यानी sample paper के साथ छपे CBSE के solutions और उनके marks। इस question के लिए scheme तीन entries print करती है, इसी order में: डेढ़ mark, एक mark, और आधा mark, जोड़ें तो तीन। PDF से हम ये पक्का नहीं पढ़ पाए कि कौन सी entry किस line के सामने है, इसलिए screen पर entries एक अलग strip में हैं। इतना साफ़ है कि तीन marks एक entry नहीं, तीन अलग entries हैं।
+
+दूसरा question: दो हज़ार तेईस-चौबीस का sample paper, question thirty, ये भी तीन marks का। दिया है, one plus sin squared theta equals three sin theta cos theta। Prove करना है, tan theta equals one या one by two।
+
+पहली line: पूरी equation को cos squared theta से divide कीजिए। One by cos squared theta बनता है sec squared theta, sin squared theta by cos squared theta बनता है tan squared theta, और three sin theta cos theta by cos squared theta बनता है three tan theta। तो मिलता है, sec squared theta plus tan squared theta equals three tan theta। Divide करना safe है, क्योंकि cos theta zero हो तो left side two और right side zero होता है, यानी condition वहाँ सच ही नहीं। दूसरी line: identity लगाइए, sec squared theta equals one plus tan squared theta। अब equation बनती है, one plus two tan squared theta equals three tan theta। तीसरी line: सब एक तरफ़ लाइए, two tan squared theta minus three tan theta plus one equals zero। चौथी line: factorise कीजिए, bracket में tan theta minus one, into, bracket में two tan theta minus one, equals zero। तो tan theta equals one, या tan theta equals one by two। दोनों roots को हमने वापस original equation में रखकर code में check किया, और दोनों सही बैठते हैं।
+
+इस question के लिए scheme पाँच entries print करती है, इसी order में: आधा, आधा, आधा, आधा, और फिर एक, जोड़ें तो तीन। यहाँ भी हम ये नहीं कह सकते कि कौन सा आधा mark किस line के सामने है। पर एक बात दिखती है: इन पाँच entries में सबसे बड़ी entry एक mark की है, तीन में से एक।
+
+और इस साल का, दो हज़ार छब्बीस-सत्ताईस का sample paper? वहाँ question thirty-one में दो options हैं। Option A में किसी student की simplification में गलती ढूँढनी है, और option B में फिर एक prove that है। Option B के लिए scheme की entries हैं: आधा, एक, आधा, आधा, आधा, जोड़ें तो तीन। तीनों papers में एक ही तस्वीर है: तीन marks कई अलग entries में printed हैं, एक में नहीं।
+
+अब, marks कहाँ रुक जाते हैं, और उन्हें कैसे बचाएँ। तीन बातें। पहली बात scheme में लिखी है। दूसरी और तीसरी हमारी अपनी reading है कि marks कैसे printed हैं, ये CBSE का लिखा हुआ rule नहीं है।
+
+पहली बात, Section A के MCQs। दो हज़ार छब्बीस-सत्ताईस की marking scheme का heading ख़ुद कहता है: one mark each, no part marks। और हर sample paper में trigonometry के दो या तीन marks Section A में हैं। तो MCQ में working के अलग marks नहीं हैं। वहाँ answer निकालने के बाद, option को एक बार दोबारा मिलाना ही आपका step है।
+
+दूसरी बात, बीच के steps। जिन तीन questions को हमने देखा, उनमें तीन marks तीन से पाँच entries में बँटे हैं। दो हज़ार तेईस-चौबीस और दो हज़ार छब्बीस-सत्ताईस वाले questions में सबसे बड़ी entry भी तीन में से एक mark है। हमारी समझ ये है: अगर page पर सिर्फ़ आखिरी line हो, तो बाकी entries देने के लिए कोई working दिखती ही नहीं। इसलिए हर line लिखिए, भले वो छोटी लगे। Identity कहाँ लगाई, value कहाँ रखी, ये सब page पर दिखना चाहिए।
+
+तीसरी बात, जो पूछा है वहीं तक पूरा पहुँचिए। दो हज़ार चौबीस-पच्चीस वाला question plus or minus one माँगता है। अगर answer, cos theta minus sin theta का whole square equals one पर रुक जाए, तो सवाल का answer अभी लिखा ही नहीं गया। दो हज़ार तेईस-चौबीस वाला question tan theta equals one या one by two माँगता है, यानी दोनों roots। सिर्फ़ tan theta equals one लिखना अधूरा answer है। कौन सी entry आखिरी line की है, ये verified नहीं, पर सवाल की wording बता देती है कि answer कहाँ ख़त्म हो।
+
+तो तीन बातें याद रखिए। MCQ में option दोबारा मिलाइए। Proof में हर line लिखिए। और answer वहीं ख़त्म कीजिए जहाँ सवाल ख़त्म होता है।
+
+अब एक question आप ख़ुद try कीजिए। दो हज़ार छब्बीस-सत्ताईस का sample paper, question twenty-three। दिया है, tan theta equals one by root five। निकालना है एक fraction: ऊपर cosec squared theta minus sec squared theta, और नीचे cosec squared theta plus sec squared theta। Video pause कीजिए, और answer sheet की तरह हर line लिखिए।
+
+Answer है two by three। Working: cot theta root five, तो cosec squared theta six और sec squared theta six by five; रखने पर two by three। Scheme इस question के लिए आधा, आधा और एक, ये तीन entries print करती है।
+
+सभी पाँच sample papers, उनकी marking schemes, CBSE के notifications और हमारा tagged dataset, सबके links description में हैं। हम CBSE से जुड़े नहीं हैं, ये एक independent channel है। और ये narration एक AI voice है।

@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ch4.css"><style>
+body{width:2560px;height:1440px;position:relative}
+.grid{--g:160px}
+.safe{position:absolute;left:507px;top:508px;width:1546px;height:423px}
+.lbl{font-family:"JBMono";font-weight:600;font-size:30px;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.name{position:absolute;left:40px;top:74px;font-family:"Plex";font-weight:700;font-size:150px;line-height:1;letter-spacing:-0.025em;color:var(--paper);white-space:nowrap}
+.name i{display:inline-block;width:76px;height:20px;background:var(--acc);margin-left:16px}
+.tag{position:absolute;left:44px;top:256px;font-family:"Plex";font-weight:600;font-size:50px;color:var(--paper);white-space:nowrap}
+.tag span{color:var(--acc)}
+.sub{position:absolute;left:44px;top:340px;font-family:"JBMono";font-weight:500;font-size:25px;color:var(--muted);white-space:nowrap}
+.term{position:absolute;right:30px;top:30px;width:450px;height:290px;border:2px solid var(--ink-3);background:rgba(18,26,27,.92);border-radius:12px;padding:56px 28px 0;font-family:"JBMono";font-size:25px;line-height:1.6;color:var(--paper)}
+.term::before{content:"experiment.log";position:absolute;left:0;right:0;top:0;height:40px;border-bottom:2px solid var(--ink-3);font-size:20px;line-height:40px;padding-left:20px;color:var(--muted);letter-spacing:.1em}
+.term .c{color:var(--acc)} .term .d{color:var(--muted)}
+.ticks{position:absolute;left:0;right:0;height:40px;background:repeating-linear-gradient(to right,rgba(43,240,180,.55) 0 2px,transparent 2px 32px)}
+.ticks.b{background:repeating-linear-gradient(to right,rgba(43,240,180,.55) 0 2px,transparent 2px 32px)}
+.ax{position:absolute;font-family:"JBMono";font-size:22px;color:rgba(43,240,180,.6)}
+</style></head><body>
+<div class="grid"></div>
+<div class="ticks" style="top:0"></div><div class="ticks" style="bottom:0;transform:scaleY(-1)"></div>
+<div class="ax" style="left:40px;top:60px">x=0</div><div class="ax" style="right:40px;top:60px">x=2560</div>
+<div class="ax" style="left:40px;bottom:60px">SPEC → TEST → OUTPUT</div>
+<div class="safe">
+  <div class="lbl" style="position:absolute;left:44px;top:36px">// technology, explained and tested</div>
+  <div class="name">Raw Output<i></i></div>
+  <div class="tag">Read the spec. <span>Run the experiment.</span></div>
+  <div class="sub">Code + raw results with every video · AI-voiced narration</div>
+  <div class="term">
+    <div><span class="c">$</span> read spec --clause</div>
+    <div><span class="c">$</span> run experiment</div>
+    <div class="d">… capturing output</div>
+    <div><span class="c">✓</span> matched the spec</div>
+    <div><span style="color:var(--fail)">✗</span> <span class="d">and where it didn't</span></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "slug": "ch3-test",
+  "channel": "ch3",
+  "lang": "hi",
+  "series": "Class 10 Maths · Trigonometry",
+  "burnCaptions": true
+ },
+ "scenes": [
+  {
+   "id": "refcard",
+   "type": "refcard",
+   "duration": 3.0,
+   "paper": "CBSE Sample Question Paper 2024-25",
+   "subject": "Maths Standard (041)",
+   "q": "Q29 · Section C · 3 marks",
+   "text": "If cos θ + sin θ = 1, then prove that cos θ − sin θ = ±1",
+   "link": "cbseacademic.nic.in/web_material/SQP/ClassX_2024_25/MathsStandard-SQP.pdf",
+   "source": "fact pack claim 7"
+  },
+  {
+   "id": "answersheet",
+   "type": "answersheet",
+   "audio": "audio/working.wav",
+   "minDuration": 5.6,
+   "heading": "Working, *line by line*",
+   "ref": "SQP 2024-25 · Q29",
+   "lines": [
+    {
+     "text": "(cos θ + sin θ)² + (cos θ − sin θ)² = 2",
+     "at": "s0"
+    },
+    {
+     "text": "1² + (cos θ − sin θ)² = 2      [value रखी]",
+     "at": "s1"
+    },
+    {
+     "text": "cos θ − sin θ = ±1      Hence proved.",
+     "at": "s1+1.0"
+    }
+   ],
+   "ms_strip": {
+    "label": "Marking scheme में printed entries (इसी order में)",
+    "entries": [
+     "1½",
+     "1",
+     "½"
+    ],
+    "sum": "= 3",
+    "note": "कौन सी entry किस line के सामने: verified नहीं",
+    "at": "s2"
+   },
+   "kalam_note": {
+    "text": "θ = 0° → +1,  θ = 90° → −1",
+    "at": "s1+1.6"
+   },
+   "source": "Our solution, checked in code (E1) · CBSE MS 2024-25 Q29"
+  },
+  {
+   "id": "slips",
+   "type": "slips",
+   "duration": 3.1,
+   "heading": "जो पूछा, *वही पूरा*",
+   "left": {
+    "label": "यहाँ रुक गया",
+    "lines": [
+     "(cos θ − sin θ)² = 1"
+    ]
+   },
+   "right": {
+    "label": "पूरा",
+    "lines": [
+     "(cos θ − sin θ)² = 1",
+     "cos θ − sin θ = ±1"
+    ]
+   },
+   "reveal": {
+    "right_tick": 1.9
+   },
+   "illustration_note": "Our own illustration, not a real answer.",
+   "source": "claim 7 (question wording)"
+  },
+  {
+   "id": "quote",
+   "type": "quote",
+   "duration": 2.5,
+   "heading": "1 · MCQ",
+   "quote": "SECTION: A (Solution of MCQs of 1 Mark each, *no part marks*)",
+   "quote_source": "CBSE Marking Scheme 2026-27, Maths Standard (claim 10)",
+   "fix": {
+    "text": "Fix: answer निकालकर option दोबारा मिलाओ",
+    "at": 1.5
+   }
+  }
+ ]
+}

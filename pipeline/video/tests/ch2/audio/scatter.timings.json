@@ -1,0 +1,102 @@
+{
+  "schema": "tts_sarvam.timings/1",
+  "script": "scatter.txt",
+  "language_code": "hi-IN",
+  "voice": "roopa_hi_narration",
+  "model": "bulbul:v4-flash",
+  "dry_run": true,
+  "settings": {
+    "group": "sentence",
+    "max_chars": 2000,
+    "sample_rate": 22050,
+    "pace": null,
+    "pitch": null,
+    "loudness": null,
+    "temperature": null,
+    "enable_preprocessing": true,
+    "sentence_gap_ms": 200,
+    "paragraph_gap_ms": 500
+  },
+  "audio": {
+    "wav": "scatter.wav",
+    "mp3": "scatter.mp3",
+    "duration": 4.3,
+    "wav_frames": 94814,
+    "mp3_duration": 4.362
+  },
+  "totals": {
+    "paragraphs": 1,
+    "sentences": 2,
+    "requests": 2,
+    "characters_sent": 47,
+    "words": 9,
+    "sentence_seconds": 4.1,
+    "gap_seconds": 0.2
+  },
+  "checks": {
+    "wav_frames_equal_sum_of_parts": true,
+    "sentences_in_order_without_overlap": true,
+    "sentence_time_plus_gaps_equals_total": true,
+    "first_sentence_starts_at_zero": true,
+    "last_sentence_ends_at_total": true,
+    "mp3_within_0.3s_of_wav": true
+  },
+  "timing_note": "Times are seconds from the start of the WAV. 'measured' = the sentence had its own request, so its length is exact. 'estimated' = it shared a request and got a share of that audio by character count.",
+  "requests": [
+    {
+      "index": 0,
+      "chars": 31,
+      "sentences": [
+        0
+      ],
+      "start": 0.0,
+      "end": 2.65,
+      "request_id": null
+    },
+    {
+      "index": 1,
+      "chars": 16,
+      "sentences": [
+        1
+      ],
+      "start": 2.85,
+      "end": 4.3,
+      "request_id": null
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "paragraph": 0,
+      "request": 0,
+      "text": "कम ड्रॉपआउट, फिर भी नामांकन कम।",
+      "chars": 31,
+      "start": 0.0,
+      "end": 2.65,
+      "duration": 2.65,
+      "start_frame": 0,
+      "end_frame": 58432,
+      "timing": "measured"
+    },
+    {
+      "index": 1,
+      "paragraph": 0,
+      "request": 1,
+      "text": "बिहार सबसे नीचे।",
+      "chars": 16,
+      "start": 2.85,
+      "end": 4.3,
+      "duration": 1.45,
+      "start_frame": 62842,
+      "end_frame": 94814,
+      "timing": "measured"
+    }
+  ],
+  "dry_run_simulation": {
+    "assumed_words_per_minute": 150.0,
+    "pace": 1.0,
+    "pause_after_sentence_s": 0.25,
+    "worst_estimated_vs_simulated_sentence_end_s": 0.0,
+    "note": "Silence only. Lengths are simulated, not measured from any voice."
+  }
+}

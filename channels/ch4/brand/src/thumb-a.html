@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ch4.css"><style>
+body{width:1280px;height:720px;position:relative}
+.grid{--g:120px}
+.qrwrap{position:absolute;left:60px;top:70px;width:580px;height:580px;background:var(--paper);border-radius:10px;padding:38px}
+svg{display:block}
+.k{position:absolute;left:690px;top:84px;font-family:"JBMono";font-weight:700;font-size:30px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase}
+.h{position:absolute;left:684px;top:138px;font-family:"Plex";font-weight:700;font-size:118px;line-height:1.0;letter-spacing:-0.02em;color:var(--paper)}
+.h span{color:var(--acc)}
+.foot{position:absolute;left:690px;top:560px;font-family:"JBMono";font-size:30px;line-height:1.5;color:var(--muted)}
+.foot b{color:var(--paper);font-weight:600}
+.callout{position:absolute;font-family:"JBMono";font-weight:700;font-size:24px;background:var(--acc);color:var(--ink);padding:4px 10px;border-radius:4px}
+</style></head><body>
+<div class="grid"></div>
+<div class="qrwrap"><svg id="qr" width="504" height="504" viewBox="0 0 21 21" shape-rendering="crispEdges"></svg></div>
+<div class="callout" style="left:40px;top:40px">finder</div>
+<div class="callout" style="left:436px;top:668px">data bits</div>
+<div class="k">// qr code</div>
+<div class="h">Decoded<br>by <span>hand</span></div>
+<div class="foot">every step, <b>no app</b><br>$ decode --by-hand</div>
+<script>
+const M = {"text":"RAW OUTPUT","ecl":"M","version":1,"size":21,"rows":["111111101001001111111","100000100111001000001","101110101010101011101","101110100111001011101","101110100110101011101","100000101000001000001","111111101010101111111","000000000111000000000","101000110101100100101","010010000000000100000","010111111010011010101","011011000110110001001","000010101110001010111","000000001111010101010","111111101101101010001","100000100001010100001","101110100101101011010","101110100100010100000","101110101110011011111","100000100100100111000","111111101000011001101"]};
+const svg = document.getElementById('qr'); const NS='http://www.w3.org/2000/svg';
+const inFinder=(r,c)=>[[0,0],[0,14],[14,0]].some(([R,C])=>r>=R&&r<R+7&&c>=C&&c<C+7);
+const inFormat=(r,c)=>(r===8&&(c<9||c>12))||(c===8&&(r<9||r>12));
+M.rows.forEach((row,r)=>[...row].forEach((v,c)=>{ if(v!=='1')return;
+  const e=document.createElementNS(NS,'rect'); e.setAttribute('x',c);e.setAttribute('y',r);e.setAttribute('width',1);e.setAttribute('height',1);
+  let fill='#0A0E0F'; if(inFinder(r,c)) fill='#077A5A'; else if(r>=13&&c>=13) fill='#0A0E0F';
+  e.setAttribute('fill',fill); svg.append(e); }));
+// highlight the bottom-right data region being read
+const hl=document.createElementNS(NS,'rect'); hl.setAttribute('x',17);hl.setAttribute('y',13);hl.setAttribute('width',4);hl.setAttribute('height',8);
+hl.setAttribute('fill','none');hl.setAttribute('stroke','#2BF0B4');hl.setAttribute('stroke-width',.35); svg.append(hl);
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ledger.css">
+<style>
+body{width:800px;height:800px;position:relative;background:var(--paper)}
+/* ledger ruling */
+.rules{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 79px,var(--rule) 79px 82px);}
+.margin{position:absolute;top:0;bottom:0;left:92px;width:22px;border-left:5px solid var(--green);border-right:5px solid var(--green);opacity:.9}
+.word{position:absolute;left:0;right:0;top:140px;height:400px;text-align:center;font-family:'Martel';font-weight:800;font-size:300px;line-height:1.1;color:var(--ink)}
+.no{position:absolute;left:50%;top:545px;transform:translateX(-50%) rotate(-4deg);background:var(--green);color:var(--paper);font-family:'Martel';font-weight:800;font-size:116px;line-height:1;padding:36px 52px 12px;border-radius:14px}
+</style></head><body>
+<div class="rules"></div><div class="margin"></div>
+<div class="word" data-check="word">पन्ना</div>
+<div class="no">पृ. १</div>
+</body></html>

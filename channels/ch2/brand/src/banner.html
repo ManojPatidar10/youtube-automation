@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="survey.css">
+<style>
+body{width:2560px;height:1440px;position:relative}
+.dots{background-size:32px 32px;background-image:radial-gradient(circle,var(--dot) 2.2px,transparent 2.7px)}
+.safe{position:absolute;left:507px;top:508px;width:1546px;height:424px;display:flex;align-items:center;padding:0 30px}
+.name{font-weight:700;font-size:150px;line-height:1.2;color:var(--ink);white-space:nowrap}
+.name em{font-style:normal;color:var(--verm)}
+.sub{font-weight:500;font-size:44px;color:var(--teal);white-space:nowrap;margin-top:2px}
+.tag{font-weight:600;font-size:50px;margin-top:18px;white-space:nowrap}
+.right{margin-left:auto}
+svg text{font-family:'Poppins'}
+</style></head><body>
+<div class="dots"></div>
+<!-- axis frame around the safe area, ticks every 64px -->
+<svg width="2560" height="1440" style="position:absolute;inset:0">
+  <g stroke="#1F2A2C" stroke-width="5" fill="none"><path d="M470 470 V970 H2090"/></g>
+  <g stroke="#1F2A2C" stroke-width="4" id="ticks"></g>
+  <!-- decorative series outside the safe area: purely shapes, no data -->
+  <g fill="none" stroke="#0E6B6B" stroke-width="5" opacity=".55"><path d="M0 1250 C 400 1180, 700 1300, 1100 1220 S 1900 1120, 2560 1200"/></g>
+  <g fill="#0E6B6B" opacity=".55"><circle cx="1100" cy="1220" r="12"/><circle cx="1900" cy="1150" r="12"/></g>
+  <circle cx="2250" cy="300" r="22" fill="#D8432A"/>
+  <g stroke="#D8432A" stroke-width="4" stroke-dasharray="14 10"><path d="M2250 322 V970"/><path d="M2090 300 H2228"/></g>
+</svg>
+<div class="safe" data-check="safe">
+  <div>
+    <div class="name" data-check="name">नाप<em>-</em>जोख</div>
+    <div class="sub" data-check="sub">Naap-Jokh · भारत के सवाल, सार्वजनिक आँकड़ों से</div>
+    <div class="tag" data-check="tag">पहले आँकड़े, फिर राय।</div>
+  </div>
+  <svg class="right" width="430" height="330" viewBox="0 0 430 330">
+    <g stroke="#1F2A2C" stroke-width="5" fill="none"><path d="M20 10 V300 H420"/></g>
+    <g stroke="#1F2A2C" stroke-width="4"><path d="M20 80 H6 M20 150 H6 M20 220 H6 M110 300 V314 M200 300 V314 M290 300 V314 M380 300 V314"/></g>
+    <rect x="60" y="190" width="56" height="110" fill="#0E6B6B"/>
+    <rect x="150" y="120" width="56" height="180" fill="#0E6B6B"/>
+    <rect x="240" y="160" width="56" height="140" fill="#0E6B6B"/>
+    <rect x="330" y="70" width="56" height="230" fill="#D8432A"/>
+  </svg>
+</div>
+<script>
+const g=document.getElementById('ticks');let d='';
+for(let x=534;x<2090;x+=64)d+=`M${x} 970 V990 `;
+for(let y=906;y>470;y-=64)d+=`M470 ${y} H450 `;
+g.innerHTML=`<path d="${d}"/>`;
+</script>
+</body></html>

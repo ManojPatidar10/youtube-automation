@@ -1,0 +1,16 @@
+@font-face { font-family:"Plex"; font-weight:400; src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family:"Plex"; font-weight:600; src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family:"Plex"; font-weight:700; src:url(../fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family:"JBMono"; font-weight:100 800; src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); }
+:root{ --ink:#0A0E0F; --ink-2:#121A1B; --ink-3:#22302F; --paper:#E6EFED; --paper-2:#C5D3D0; --acc:#2BF0B4; --acc-dk:#077A5A; --muted:#8A9C99; --fail:#FF6B6B; }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--ink);overflow:hidden}
+body{font-family:"Plex",sans-serif;color:var(--paper);-webkit-font-smoothing:antialiased}
+.mono{font-family:"JBMono",monospace}
+.grid{position:absolute;inset:0;
+  background-image:
+   linear-gradient(to right, rgba(43,240,180,.16) 1px, transparent 1px),
+   linear-gradient(to bottom, rgba(43,240,180,.16) 1px, transparent 1px),
+   linear-gradient(to right, rgba(43,240,180,.06) 1px, transparent 1px),
+   linear-gradient(to bottom, rgba(43,240,180,.06) 1px, transparent 1px);
+  background-size: var(--g) var(--g), var(--g) var(--g), calc(var(--g)/5) calc(var(--g)/5), calc(var(--g)/5) calc(var(--g)/5);}

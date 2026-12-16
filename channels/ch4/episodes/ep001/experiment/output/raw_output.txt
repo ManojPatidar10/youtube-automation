@@ -1,0 +1,180 @@
+======================================================================
+1. Hash functions written from FIPS 180-4, cross-checked against Python hashlib
+  SHA1: 303/303 messages identical to hashlib
+  SHA256: 303/303 messages identical to hashlib
+  SHA512: 303/303 messages identical to hashlib
+  SHA256('abc') = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  derived constants: K256[0]=428a2f98 K256[63]=c67178f2 H256[0]=6a09e667 K512[0]=428a2f98d728ae22 H512[0]=6a09e667f3bcc908
+======================================================================
+2. HMAC from RFC 2104, cross-checked against Python hmac module
+  HMAC-SHA1: 100/100 identical
+  HMAC-SHA256: 100/100 identical
+  HMAC-SHA512: 100/100 identical
+======================================================================
+3. Base32 (RFC 4648 Section 10 test vectors)
+  [MATCH] BASE32(''): ours= spec=
+  [MATCH] BASE32('f'): ours=MY====== spec=MY======
+  [MATCH] BASE32('fo'): ours=MZXQ==== spec=MZXQ====
+  [MATCH] BASE32('foo'): ours=MZXW6=== spec=MZXW6===
+  [MATCH] BASE32('foob'): ours=MZXW6YQ= spec=MZXW6YQ=
+  [MATCH] BASE32('fooba'): ours=MZXW6YTB spec=MZXW6YTB
+  [MATCH] BASE32('foobar'): ours=MZXW6YTBOI====== spec=MZXW6YTBOI======
+  Key-URI example JBSWY3DPEHPK3PXP decodes to bytes b'Hello!\xde\xad\xbe\xef' (hex 48656c6c6f21deadbeef)
+  [MATCH] Key-URI example decodes to b'Hello!'+DEADBEEF: ours=b'Hello!\xde\xad\xbe\xef' spec=b'Hello!\xde\xad\xbe\xef'
+======================================================================
+4. RFC 4226 Section 5.4 dynamic truncation example
+  [MATCH] offset: ours=10 spec=10
+  [MATCH] 4 bytes (top bit masked): ours=50ef7f19 spec=50ef7f19
+  [MATCH] 6-digit value: ours=872921 spec=872921
+======================================================================
+5. RFC 4226 Appendix D: HOTP, secret '12345678901234567890', counts 0-9
+  [MATCH] count 0 HMAC: ours=cc93cf18508d94934c64b65d8ba7667fb7cde4b0 spec=cc93cf18508d94934c64b65d8ba7667fb7cde4b0
+  [MATCH] count 0 truncated: ours=4c93cf18 spec=4c93cf18
+  [MATCH] count 0 decimal: ours=1284755224 spec=1284755224
+  [MATCH] count 0 HOTP: ours=755224 spec=755224
+  [MATCH] count 1 HMAC: ours=75a48a19d4cbe100644e8ac1397eea747a2d33ab spec=75a48a19d4cbe100644e8ac1397eea747a2d33ab
+  [MATCH] count 1 truncated: ours=41397eea spec=41397eea
+  [MATCH] count 1 decimal: ours=1094287082 spec=1094287082
+  [MATCH] count 1 HOTP: ours=287082 spec=287082
+  [MATCH] count 2 HMAC: ours=0bacb7fa082fef30782211938bc1c5e70416ff44 spec=0bacb7fa082fef30782211938bc1c5e70416ff44
+  [MATCH] count 2 truncated: ours=082fef30 spec=082fef30
+  [MATCH] count 2 decimal: ours=137359152 spec=137359152
+  [MATCH] count 2 HOTP: ours=359152 spec=359152
+  [MATCH] count 3 HMAC: ours=66c28227d03a2d5529262ff016a1e6ef76557ece spec=66c28227d03a2d5529262ff016a1e6ef76557ece
+  [MATCH] count 3 truncated: ours=66ef7655 spec=66ef7655
+  [MATCH] count 3 decimal: ours=1726969429 spec=1726969429
+  [MATCH] count 3 HOTP: ours=969429 spec=969429
+  [MATCH] count 4 HMAC: ours=a904c900a64b35909874b33e61c5938a8e15ed1c spec=a904c900a64b35909874b33e61c5938a8e15ed1c
+  [MATCH] count 4 truncated: ours=61c5938a spec=61c5938a
+  [MATCH] count 4 decimal: ours=1640338314 spec=1640338314
+  [MATCH] count 4 HOTP: ours=338314 spec=338314
+  [MATCH] count 5 HMAC: ours=a37e783d7b7233c083d4f62926c7a25f238d0316 spec=a37e783d7b7233c083d4f62926c7a25f238d0316
+  [MATCH] count 5 truncated: ours=33c083d4 spec=33c083d4
+  [MATCH] count 5 decimal: ours=868254676 spec=868254676
+  [MATCH] count 5 HOTP: ours=254676 spec=254676
+  [MATCH] count 6 HMAC: ours=bc9cd28561042c83f219324d3c607256c03272ae spec=bc9cd28561042c83f219324d3c607256c03272ae
+  [MATCH] count 6 truncated: ours=7256c032 spec=7256c032
+  [MATCH] count 6 decimal: ours=1918287922 spec=1918287922
+  [MATCH] count 6 HOTP: ours=287922 spec=287922
+  [MATCH] count 7 HMAC: ours=a4fb960c0bc06e1eabb804e5b397cdc4b45596fa spec=a4fb960c0bc06e1eabb804e5b397cdc4b45596fa
+  [MATCH] count 7 truncated: ours=04e5b397 spec=04e5b397
+  [MATCH] count 7 decimal: ours=82162583 spec=82162583
+  [MATCH] count 7 HOTP: ours=162583 spec=162583
+  [MATCH] count 8 HMAC: ours=1b3c89f65e6c9e883012052823443f048b4332db spec=1b3c89f65e6c9e883012052823443f048b4332db
+  [MATCH] count 8 truncated: ours=2823443f spec=2823443f
+  [MATCH] count 8 decimal: ours=673399871 spec=673399871
+  [MATCH] count 8 HOTP: ours=399871 spec=399871
+  [MATCH] count 9 HMAC: ours=1637409809a679dc698207310c8c7fc07290d9e5 spec=1637409809a679dc698207310c8c7fc07290d9e5
+  [MATCH] count 9 truncated: ours=2679dc69 spec=2679dc69
+  [MATCH] count 9 decimal: ours=645520489 spec=645520489
+  [MATCH] count 9 HOTP: ours=520489 spec=520489
+======================================================================
+6. RFC 6238 Appendix B: TOTP, 8 digits, X=30, T0=0
+  6a. Keys as in the RFC's reference code: 20 / 32 / 64-byte repetitions of '1234567890'
+  [MATCH] t=59 UTC: ours=1970-01-01T00:00:59 spec=1970-01-01T00:00:59
+  [MATCH] t=59 T: ours=0000000000000001 spec=0000000000000001
+  [MATCH] t=59 SHA1: ours=94287082 spec=94287082
+  [MATCH] t=59 UTC: ours=1970-01-01T00:00:59 spec=1970-01-01T00:00:59
+  [MATCH] t=59 T: ours=0000000000000001 spec=0000000000000001
+  [MATCH] t=59 SHA256: ours=46119246 spec=46119246
+  [MATCH] t=59 UTC: ours=1970-01-01T00:00:59 spec=1970-01-01T00:00:59
+  [MATCH] t=59 T: ours=0000000000000001 spec=0000000000000001
+  [MATCH] t=59 SHA512: ours=90693936 spec=90693936
+  [MATCH] t=1111111109 UTC: ours=2005-03-18T01:58:29 spec=2005-03-18T01:58:29
+  [MATCH] t=1111111109 T: ours=00000000023523EC spec=00000000023523EC
+  [MATCH] t=1111111109 SHA1: ours=07081804 spec=07081804
+  [MATCH] t=1111111109 UTC: ours=2005-03-18T01:58:29 spec=2005-03-18T01:58:29
+  [MATCH] t=1111111109 T: ours=00000000023523EC spec=00000000023523EC
+  [MATCH] t=1111111109 SHA256: ours=68084774 spec=68084774
+  [MATCH] t=1111111109 UTC: ours=2005-03-18T01:58:29 spec=2005-03-18T01:58:29
+  [MATCH] t=1111111109 T: ours=00000000023523EC spec=00000000023523EC
+  [MATCH] t=1111111109 SHA512: ours=25091201 spec=25091201
+  [MATCH] t=1111111111 UTC: ours=2005-03-18T01:58:31 spec=2005-03-18T01:58:31
+  [MATCH] t=1111111111 T: ours=00000000023523ED spec=00000000023523ED
+  [MATCH] t=1111111111 SHA1: ours=14050471 spec=14050471
+  [MATCH] t=1111111111 UTC: ours=2005-03-18T01:58:31 spec=2005-03-18T01:58:31
+  [MATCH] t=1111111111 T: ours=00000000023523ED spec=00000000023523ED
+  [MATCH] t=1111111111 SHA256: ours=67062674 spec=67062674
+  [MATCH] t=1111111111 UTC: ours=2005-03-18T01:58:31 spec=2005-03-18T01:58:31
+  [MATCH] t=1111111111 T: ours=00000000023523ED spec=00000000023523ED
+  [MATCH] t=1111111111 SHA512: ours=99943326 spec=99943326
+  [MATCH] t=1234567890 UTC: ours=2009-02-13T23:31:30 spec=2009-02-13T23:31:30
+  [MATCH] t=1234567890 T: ours=000000000273EF07 spec=000000000273EF07
+  [MATCH] t=1234567890 SHA1: ours=89005924 spec=89005924
+  [MATCH] t=1234567890 UTC: ours=2009-02-13T23:31:30 spec=2009-02-13T23:31:30
+  [MATCH] t=1234567890 T: ours=000000000273EF07 spec=000000000273EF07
+  [MATCH] t=1234567890 SHA256: ours=91819424 spec=91819424
+  [MATCH] t=1234567890 UTC: ours=2009-02-13T23:31:30 spec=2009-02-13T23:31:30
+  [MATCH] t=1234567890 T: ours=000000000273EF07 spec=000000000273EF07
+  [MATCH] t=1234567890 SHA512: ours=93441116 spec=93441116
+  [MATCH] t=2000000000 UTC: ours=2033-05-18T03:33:20 spec=2033-05-18T03:33:20
+  [MATCH] t=2000000000 T: ours=0000000003F940AA spec=0000000003F940AA
+  [MATCH] t=2000000000 SHA1: ours=69279037 spec=69279037
+  [MATCH] t=2000000000 UTC: ours=2033-05-18T03:33:20 spec=2033-05-18T03:33:20
+  [MATCH] t=2000000000 T: ours=0000000003F940AA spec=0000000003F940AA
+  [MATCH] t=2000000000 SHA256: ours=90698825 spec=90698825
+  [MATCH] t=2000000000 UTC: ours=2033-05-18T03:33:20 spec=2033-05-18T03:33:20
+  [MATCH] t=2000000000 T: ours=0000000003F940AA spec=0000000003F940AA
+  [MATCH] t=2000000000 SHA512: ours=38618901 spec=38618901
+  [MATCH] t=20000000000 UTC: ours=2603-10-11T11:33:20 spec=2603-10-11T11:33:20
+  [MATCH] t=20000000000 T: ours=0000000027BC86AA spec=0000000027BC86AA
+  [MATCH] t=20000000000 SHA1: ours=65353130 spec=65353130
+  [MATCH] t=20000000000 UTC: ours=2603-10-11T11:33:20 spec=2603-10-11T11:33:20
+  [MATCH] t=20000000000 T: ours=0000000027BC86AA spec=0000000027BC86AA
+  [MATCH] t=20000000000 SHA256: ours=77737706 spec=77737706
+  [MATCH] t=20000000000 UTC: ours=2603-10-11T11:33:20 spec=2603-10-11T11:33:20
+  [MATCH] t=20000000000 T: ours=0000000027BC86AA spec=0000000027BC86AA
+  [MATCH] t=20000000000 SHA512: ours=47863826 spec=47863826
+  6b. Same rows using only the 20-byte secret for every mode (what the table's caption suggests)
+    t=59 SHA256: ours=32247374 spec=46119246 DIFFERENT
+    t=59 SHA512: ours=69342147 spec=90693936 DIFFERENT
+    t=1111111109 SHA256: ours=34756375 spec=68084774 DIFFERENT
+    t=1111111109 SHA512: ours=63049338 spec=25091201 DIFFERENT
+    t=1111111111 SHA256: ours=74584430 spec=67062674 DIFFERENT
+    t=1111111111 SHA512: ours=54380122 spec=99943326 DIFFERENT
+    t=1234567890 SHA256: ours=42829826 spec=91819424 DIFFERENT
+    t=1234567890 SHA512: ours=76671578 spec=93441116 DIFFERENT
+    t=2000000000 SHA256: ours=78428693 spec=90698825 DIFFERENT
+    t=2000000000 SHA512: ours=56464532 spec=38618901 DIFFERENT
+    t=20000000000 SHA256: ours=24142410 spec=77737706 DIFFERENT
+    t=20000000000 SHA512: ours=69481994 spec=47863826 DIFFERENT
+  20-byte key everywhere: {'match': 6, 'mismatch': 12}
+======================================================================
+7. One code worked step by step (demo secret from the Key-URI page, fixed time)
+  secret (Base32) JBSWY3DPEHPK3PXP -> 10 bytes 48656c6c6f21deadbeef
+  Unix time 1797422407 (2026-12-16 12:00:07 UTC) // 30 = T = 59914080
+  T as 8 bytes      0000000003923760
+  HMAC-SHA1         3df7f498dc194bc7e9b0de2547ba046256f99038
+  last byte         38 -> low 4 bits = offset 8
+  4 bytes at offset e9b0de25 -> mask top bit -> 1773198885
+  1773198885 mod 10^6 = 198885
+======================================================================
+8. When does the code change? (step boundaries, X=30)
+  t = boundary-1s  T=59914079  code=917365
+  t = boundary+0s  T=59914080  code=198885
+  t = boundary+15s  T=59914080  code=198885
+  t = boundary+29s  T=59914080  code=198885
+  t = boundary+30s  T=59914081  code=676848
+======================================================================
+9. Validator accepting current step plus one step back (RFC 6238 Sec 5.2)
+  code made at boundary+25s, checked  0s later -> accepted at step offset 0
+  code made at boundary+25s, checked  4s later -> accepted at step offset 0
+  code made at boundary+25s, checked  5s later -> accepted at step offset -1
+  code made at boundary+25s, checked 34s later -> accepted at step offset -1
+  code made at boundary+25s, checked 35s later -> REJECTED
+  code made at boundary+25s, checked 64s later -> REJECTED
+  code made at boundary+25s, checked 65s later -> REJECTED
+  Clock drift on the phone, validator window back=1 fwd=0:
+  phone clock -40s -> accepted (offset -1)
+  phone clock -20s -> accepted (offset 0)
+  phone clock +0s -> accepted (offset 0)
+  phone clock +20s -> REJECTED
+  phone clock +40s -> REJECTED
+  phone clock +90s -> REJECTED
+======================================================================
+10. Library cross-check (pyotp, independent implementation), if installed
+  LIBRARY WARNING (InsecureSecretWarning): Loaded a 80-bit OTP secret. Use a secret of at least 128 bits.
+  pyotp demo code 198885 vs ours 198885: same
+  pyotp agrees with RFC 4226 Appendix D: True
+======================================================================
+TOTAL spec comparisons: 105 matched, 0 did not

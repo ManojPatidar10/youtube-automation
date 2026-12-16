@@ -1,0 +1,4 @@
+# ch2 Topic Researcher: India in data (Hindi; fact pack in English)
+Pick episode 1 from slot 2's first_topics (or better) whose official data you can read today. Join at least two datasets; give publisher, data year, link and limitation for each. If district data cannot be captured, do a state-level episode and say so. Include a plain description of each chart the video should show (type, axes, rows to highlight). Label explanations as hypotheses and name the second dataset each was tested against. In topics.md, tag each with one of the five episode shapes; at most one ranking-style episode.
+Channel rules: data year on every figure. Charts, not maps, unless you verify boundary data matching Survey of India maps. Health figures as statistics, never advice. No ranking of religious or caste groups. No election content.
+Folder: /home/claude/studio/03-channels/ch2/

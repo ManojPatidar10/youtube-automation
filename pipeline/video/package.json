@@ -1,0 +1,21 @@
+{
+  "name": "studio-video-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Storyboard JSON -> 1920x1080 30fps MP4 + SRT, rendered locally with headless Chromium and ffmpeg. No outside services.",
+  "scripts": {
+    "sample": "node render.js examples/upi/storyboard.json -o sample/upi-payment.mp4",
+    "check": "node render.js examples/upi/storyboard.json --check",
+    "stills": "node render.js examples/upi/storyboard.json -o sample/upi-payment.mp4 --stills auto",
+    "thumb": "node thumbnail.js examples/upi/storyboard.json -o sample/upi-payment-thumb.jpg",
+    "selftest": "node render.js examples/selftest/storyboard.json"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-devanagari": "5.3.1",
+    "@fontsource-variable/anek-latin": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8"
+  }
+}

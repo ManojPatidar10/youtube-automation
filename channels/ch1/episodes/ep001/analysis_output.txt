@@ -1,0 +1,28 @@
+IRCTC INTERNET TICKETING - ONE-PAGE UNIT-ECONOMICS SHEET
+=================================================================================================================
+Internet ticketing segment revenue (Rs crore)                                  1,295.31  AR FY24 p.111; also Internet Ticketing section p.104
+Online tickets booked (lakh)                                                   4,529.83  AR FY24 25th Annual Report FY2023-24 pp.24-25 (Internet ticketing section)
+Revenue per ticket (Rs)                                                           28.60  derived
+Segment profit per ticket (Rs)                                                    23.57  derived from p.111
+Segment cost per ticket (Rs) = revenue - profit                                    5.03  derived
+Segment margin (%)                                                                 82.4  derived
+Revenue per passenger (Rs)                                                        16.14  derived from 25th Annual Report pp.24-25
+Check: tickets/day x 366 days (lakh)                                            4,531.1  FY24 is a leap year; vs reported 4,529.83
+Ticketing share of segment revenue FY24 (%)                                        30.3  derived, p.111
+Ticketing share of segment profit FY24 (%)                                         77.6  derived, p.111
+FY26 ticketing segment revenue (Rs crore)                                      1,535.51  NSE filing 26 May 2026
+FY26 ticketing segment result (Rs crore)                                       1,267.92  NSE filing 26 May 2026
+FY26 ticketing margin (%)                                                          82.6  derived
+FY26 ticketing share of segment revenue (%)                                        29.3  derived
+FY26 ticketing share of segment result (%)                                         74.5  derived
+FY26 catering margin (%) for contrast                                              10.4  derived
+Check: FY26 segment result + net unallocable = PBT (Rs lakh)                 187,508.02  reported PBT 187,508.02
+-----------------------------------------------------------------------------------------------------------------
+FY17 (fee charged until 23 Nov 2016): revenue per online booking (Rs)             22.45  prospectus pp.120,126-127 (bookings 'about')
+FY18 (no fee; MoR reimbursement Rs 800m): revenue per online booking (Rs)          8.39  prospectus pp.120,126-127 (bookings 'about')
+FY19 (no fee; MoR reimbursement Rs 880m): revenue per online booking (Rs)          8.26  prospectus pp.120,126-127 (bookings 'about')
+FY24 (fee Rs15/30 + GST from 1 Sep 2019): revenue per ticket (Rs)                 28.60  AR FY24
+-----------------------------------------------------------------------------------------------------------------
+Lowest posted 2019 fee (UPI, non-AC) Rs                                              10  prospectus p.134
+Highest posted 2019 fee (AC, other modes) Rs                                         30  prospectus p.134; PIB 22 Nov 2019
+FY24 revenue per ticket as % of highest posted fee                                   95  derived

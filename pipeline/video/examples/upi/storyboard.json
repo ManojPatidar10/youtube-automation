@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "slug": "upi-payment",
+    "title": "How a UPI payment moves in seconds",
+    "series": "How it works",
+    "lang": "en",
+    "fps": 30,
+    "transition": { "type": "wipe", "duration": 0.5 }
+  },
+  "audio": {},
+  "thumbnail": {
+    "kicker": "How it works",
+    "lines": ["How UPI", "moves your", "*money*"],
+    "art": { "type": "route", "icons": ["phone", "bank"] }
+  },
+  "scenes": [
+    {
+      "id": "hook", "type": "title", "bg": "ink", "duration": 3.2,
+      "kicker": "Payments, explained",
+      "title": "How a UPI payment moves in *seconds*",
+      "motif": { "type": "route", "icons": ["phone", "hub", "bank"] },
+      "narration": "How does a UPI payment move in seconds?"
+    },
+    {
+      "id": "phone", "type": "phone", "bg": "paper", "duration": 4.8,
+      "heading": "It starts on *your phone*",
+      "steps": [
+        { "screen": "scan", "label": "Scan the shop's QR code" },
+        { "screen": "amount", "label": "Type the amount", "value": "₹120", "payee": "Shop" },
+        { "screen": "pin", "label": "Enter your UPI PIN", "digits": 4 }
+      ],
+      "narration": "You scan a QR code, type the amount, and enter your PIN."
+    },
+    {
+      "id": "route", "type": "flow", "bg": "ink", "duration": 8.8,
+      "transition": { "type": "push", "duration": 0.55 },
+      "heading": "Then the request *travels*",
+      "nodes": [
+        { "id": "app", "label": "Your app", "sub": "Payer app", "icon": "phone", "x": 0.16, "y": 0.40 },
+        { "id": "npci", "label": "NPCI", "sub": "UPI switch", "icon": "hub", "x": 0.5, "y": 0.40, "big": true },
+        { "id": "shop", "label": "Shop", "sub": "Payee", "icon": "shop", "x": 0.84, "y": 0.40 },
+        { "id": "payer", "label": "Your bank", "sub": "Remitter bank", "icon": "bank", "x": 0.33, "y": 0.635 },
+        { "id": "payee", "label": "Shop's bank", "sub": "Beneficiary bank", "icon": "bank", "x": 0.67, "y": 0.635 }
+      ],
+      "edges": [["app", "npci"], ["npci", "shop"], ["npci", "payer"], ["npci", "payee"]],
+      "steps": [
+        { "text": "Your app sends a pay request to NPCI", "paths": [["app", "npci"]] },
+        { "text": "NPCI asks your bank to debit your account", "paths": [["npci", "payer"]], "badge": { "node": "payer", "text": "− ₹120", "tone": "debit" } },
+        { "text": "Then asks the shop's bank to credit theirs", "paths": [["payer", "npci", "payee"]], "badge": { "node": "payee", "text": "+ ₹120", "tone": "credit" } },
+        { "text": "Both sides get a notification", "paths": [["payee", "npci", "app"], ["payee", "npci", "shop"]], "check": ["app", "shop"] }
+      ],
+      "narration": "Your app sends the request to NPCI. NPCI asks your bank to debit you, then the shop's bank to credit them."
+    },
+    {
+      "id": "growth", "type": "chart", "bg": "paper", "duration": 5.2,
+      "chart": "bar",
+      "heading": "And it happens *more every year*",
+      "sub": "UPI transactions per financial year, in crore",
+      "data": [
+        { "label": "2021-22", "value": 4595.61 },
+        { "label": "2022-23", "value": 8371.44 },
+        { "label": "2023-24", "value": 13112.95 },
+        { "label": "2024-25", "value": 18586.60 },
+        { "label": "2025-26", "value": 24161.69 }
+      ],
+      "decimals": 0,
+      "note": "*5.3×* in four years",
+      "source": "Source: Reserve Bank of India, Payment System Indicators (provisional data)",
+      "narration": "RBI data shows yearly UPI transactions growing more than five times in four years."
+    },
+    {
+      "id": "anywhere", "type": "map", "bg": "ink", "duration": 4.0,
+      "transition": { "type": "zoom", "duration": 0.5 },
+      "heading": "Bank to bank, *city to city*",
+      "sub": "The same route links accounts at different banks, in real time.",
+      "bounds": { "lon": [67, 98], "lat": [6, 37] },
+      "pins": [
+        { "id": "del", "label": "Delhi", "lat": 28.61, "lon": 77.21, "at": "right" },
+        { "id": "mum", "label": "Mumbai", "lat": 19.08, "lon": 72.88, "at": "left" },
+        { "id": "kol", "label": "Kolkata", "lat": 22.57, "lon": 88.36, "at": "right" },
+        { "id": "che", "label": "Chennai", "lat": 13.08, "lon": 80.27, "at": "right" },
+        { "id": "blr", "label": "Bengaluru", "lat": 12.97, "lon": 77.59, "at": "left" },
+        { "id": "hyd", "label": "Hyderabad", "lat": 17.39, "lon": 78.49, "at": "right" },
+        { "id": "gau", "label": "Guwahati", "lat": 26.14, "lon": 91.74, "at": "top" },
+        { "id": "sxr", "label": "Srinagar", "lat": 34.08, "lon": 74.80, "at": "right" },
+        { "id": "koc", "label": "Kochi", "lat": 9.93, "lon": 76.27, "at": "left" },
+        { "id": "amd", "lat": 23.02, "lon": 72.57 },
+        { "id": "jai", "lat": 26.91, "lon": 75.79 },
+        { "id": "lko", "lat": 26.85, "lon": 80.95 },
+        { "id": "bho", "lat": 23.26, "lon": 77.41 },
+        { "id": "pat", "lat": 25.59, "lon": 85.14 },
+        { "id": "nag", "lat": 21.15, "lon": 79.09 },
+        { "id": "bbi", "lat": 20.30, "lon": 85.82 },
+        { "id": "chd", "lat": 30.73, "lon": 76.78 },
+        { "id": "pun", "lat": 18.52, "lon": 73.86 },
+        { "id": "ind", "lat": 22.72, "lon": 75.86 },
+        { "id": "tvm", "lat": 8.52, "lon": 76.94 },
+        { "id": "rai", "lat": 21.25, "lon": 81.63 },
+        { "id": "ran", "lat": 23.34, "lon": 85.31 },
+        { "id": "srt", "lat": 21.17, "lon": 72.83 },
+        { "id": "cbe", "lat": 11.02, "lon": 76.96 },
+        { "id": "mdu", "lat": 9.93, "lon": 78.12 },
+        { "id": "vns", "lat": 25.32, "lon": 82.97 },
+        { "id": "atq", "lat": 31.63, "lon": 74.87 },
+        { "id": "jdh", "lat": 26.24, "lon": 73.02 },
+        { "id": "imp", "lat": 24.82, "lon": 93.94 },
+        { "id": "goa", "lat": 15.49, "lon": 73.83 },
+        { "id": "vja", "lat": 16.51, "lon": 80.65 }
+      ],
+      "arcs": [["del", "blr"], ["mum", "gau"], ["kol", "amd"], ["che", "lko"], ["hyd", "sxr"], ["koc", "pat"]],
+      "narration": "It works the same between banks in any two cities."
+    },
+    {
+      "id": "recap", "type": "kinetic", "bg": "accent", "duration": 3.6,
+      "words": ["Scan.", "Route.", "Debit.", "Credit.", "Done."],
+      "tagline": "That is one *UPI payment*",
+      "narration": "Scan, route, debit, credit, done."
+    }
+  ]
+}

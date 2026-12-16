@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="ch4.css"><style>
+body{width:1280px;height:720px;position:relative;background:var(--paper);color:var(--ink)}
+.grid{--g:120px;background-image:linear-gradient(to right, rgba(10,14,15,.08) 1px, transparent 1px),linear-gradient(to bottom, rgba(10,14,15,.08) 1px, transparent 1px)}
+.k{position:absolute;left:64px;top:36px;font-family:"JBMono";font-weight:700;font-size:30px;letter-spacing:.1em;color:var(--acc-dk);text-transform:uppercase}
+.h{position:absolute;left:58px;top:110px;font-family:"Plex";font-weight:700;font-size:132px;line-height:1.0;letter-spacing:-0.025em;color:var(--ink)}
+.h span{display:inline-block;line-height:1.02;background:var(--ink);color:var(--acc);padding:0 18px 6px;border-radius:8px}
+.band{position:absolute;left:0;right:0;bottom:0;height:270px;background:var(--ink)}
+svg{position:absolute;left:0;bottom:0}
+</style></head><body>
+<div class="grid"></div>
+<div class="k">// one page load, traced</div>
+<div class="h">Every <span>hop</span><br>to the server</div>
+<div class="band"></div>
+<svg width="1280" height="270" viewBox="0 0 1280 270">
+  <g font-family="JBMono" font-weight="700">
+  <!-- laptop -->
+  <rect x="58" y="78" width="130" height="86" rx="8" fill="none" stroke="#E6EFED" stroke-width="7"/>
+  <path d="M40 176 H206 L194 192 H52 Z" fill="#E6EFED"/>
+  <!-- server -->
+  <g fill="none" stroke="#E6EFED" stroke-width="7"><rect x="1100" y="62" width="122" height="44" rx="6"/><rect x="1100" y="112" width="122" height="44" rx="6"/><rect x="1100" y="162" width="122" height="44" rx="6"/></g>
+  <g fill="#2BF0B4"><circle cx="1196" cy="84" r="6"/><circle cx="1196" cy="134" r="6"/><circle cx="1196" cy="184" r="6"/></g>
+  <!-- path -->
+  <path d="M220 135 C 300 60, 360 60, 400 135 S 520 210, 580 135 S 700 60, 760 135 S 880 210, 940 135 S 1040 70, 1086 135" fill="none" stroke="#2BF0B4" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round"/>
+  <g fill="#0A0E0F" stroke="#2BF0B4" stroke-width="7">
+    <circle cx="400" cy="135" r="40"/><circle cx="580" cy="135" r="40"/><circle cx="760" cy="135" r="40"/><circle cx="940" cy="135" r="40"/></g>
+  <g fill="#E6EFED" font-size="30" text-anchor="middle"><text x="400" y="146">01</text><text x="580" y="146">02</text><text x="760" y="146">03</text><text x="940" y="146">??</text></g>
+  <g fill="#8A9C99" font-size="22" text-anchor="middle" font-weight="500"><text x="123" y="240">our laptop</text><text x="1161" y="240">server</text></g>
+  </g>
+</svg>
+</body></html>

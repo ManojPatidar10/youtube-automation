@@ -1,0 +1,29 @@
+{
+  "channel": "ch4",
+  "direction": "the lab notebook",
+  "usage": "Copy the object under \"theme\" into the storyboard's meta.theme. The renderer (player/core.js) sets every key as a CSS variable, so the two muted keys work too.",
+  "theme": {
+    "ink": "#0A0E0F",
+    "ink-2": "#121A1B",
+    "ink-3": "#22302F",
+    "paper": "#E6EFED",
+    "paper-2": "#C5D3D0",
+    "accent": "#2BF0B4",
+    "accent-2": "#077A5A",
+    "ok": "#2BF0B4",
+    "muted-ink": "#8A9C99",
+    "muted-paper": "#4B5B58"
+  },
+  "functional_colours": { "fail": "#FF6B6B", "use": "only for an experiment result that did not match the spec; never decorative" },
+  "scene_bg_default": "ink",
+  "avoid_bg": ["accent"],
+  "fonts": {
+    "mono": { "family": "JetBrains Mono", "already_in_renderer": true, "files": "02-engineering/video/fonts/jetbrains-mono-latin-wght-normal.woff2", "licence": "SIL OFL 1.1", "use": "labels, clause numbers, terminal output, axis ticks" },
+    "sans": { "family": "IBM Plex Sans 400/600/700 (Latin)", "already_in_renderer": false, "files": "03-channels/ch4/brand/fonts/ibm-plex-sans-*.woff2", "source": "npm @fontsource/ibm-plex-sans 5.3.1", "licence": "SIL OFL 1.1, fonts/LICENSE-ibm-plex-sans-OFL.txt", "use": "headings and body", "fallback_until_added": "Anek (already in renderer)" }
+  },
+  "renderer_notes": [
+    "Default to bg ink; use bg paper for spec-clause and diagram scenes so the video alternates the way a notebook page and a terminal do.",
+    "Avoid bg accent: studio.css hard-codes marigold-tuned colours for .bg-accent, and a full cyan-green frame is harsh.",
+    "On paper, emphasis uses accent-2 (#077A5A, 4.6:1 on paper); the bright accent is for ink scenes only (13.1:1)."
+  ]
+}

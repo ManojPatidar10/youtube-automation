@@ -1,0 +1,32 @@
+{
+  "channel": "ch1",
+  "direction": "the ledger",
+  "usage": "Copy the object under \"theme\" into the storyboard's meta.theme. The renderer sets each key as a CSS variable (player/core.js). Fonts below are NOT loaded by the renderer yet: studio.css only declares Anek and JetBrains Mono. To use them, the Video Engineer must add @font-face rules pointing at the files listed, then set --font and --mono via the 'font' and 'mono' keys shown under fonts.css_vars.",
+  "theme": {
+    "ink": "#1E211F",
+    "ink-2": "#2C302D",
+    "ink-3": "#474C48",
+    "paper": "#F3EEE2",
+    "paper-2": "#E4DCC8",
+    "accent": "#7DB89A",
+    "accent-2": "#1E5B43",
+    "ok": "#1E5B43",
+    "muted-ink": "#B9B3A3",
+    "muted-paper": "#5E5A50"
+  },
+  "fonts": {
+    "files_dir": "channels/ch1/brand/fonts",
+    "headings": {"family": "Martel", "weights": [700, 800], "scripts": ["devanagari", "latin"], "licence": "OFL-1.1", "source": "npm @fontsource/martel 5.3.1"},
+    "body_and_labels": {"family": "Hind", "weights": [400, 600], "scripts": ["devanagari", "latin"], "licence": "OFL-1.1", "source": "npm @fontsource/hind 5.3.1"},
+    "css_vars": {"font": "\"Hind\", \"Anek\", sans-serif", "display_font": "\"Martel\", serif", "mono": "\"Hind\", \"Anek\", sans-serif"},
+    "fallback_until_loaded": "Anek (renderer default). Headings will then be sans, which breaks the ledger look: do not publish ch1 videos until Martel is wired in."
+  },
+  "scene_rules": {
+    "default_bg": "paper",
+    "bg_ink": "allowed for at most one scene in four (a page held up to the light: quotes from a filing)",
+    "bg_accent": "avoid: studio.css hard-codes amber surfaces (#FFC24D, #E09200, #5C4300) for bg-accent scenes",
+    "transition": {"type": "push", "duration": 0.45},
+    "counter": false
+  },
+  "contrast_checked": {"ink on paper": 14.03, "accent-2 green on paper": 6.89, "muted-paper on paper": 5.94, "accent on ink": 7.11, "muted-ink on ink": 7.77}
+}
