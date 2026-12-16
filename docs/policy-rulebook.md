@@ -119,7 +119,7 @@ Flags assume the Part A checklist is followed. Any niche becomes high risk if it
 5. **The bar is ten times higher.** Ten channels need 10,000 subscribers and 80,000 qualified watch hours in total before all earn ad revenue (my arithmetic from the official thresholds). The change is about seven weeks away, so plan on the new numbers.
 6. **Review is human and channel-wide.** Reviewers "can't check every video" and look at the channel's theme, top and newest videos, metadata and About section. A rejected channel waits 30 days to re-apply, then 90 ([source](https://support.google.com/youtube/answer/72851)).
 7. **Attention is the scarce input.** The policy says output must "Not be mass-produced, generic, repetitive, or manipulative." ([source](https://support.google.com/youtube/answer/1311392)) One owner checking ten channels' scripts has a tenth of the attention per channel. This is my inference.
-8. **The owner's other interests are exposed.** The termination rule covers "all of your existing channels, any new channels you create or acquire". A Smart Gurukul channel owned by the same person would fall inside that wording. This is my reading of the rule, not a reported case.
+8. **The owner's other interests are exposed.** The termination rule covers "all of your existing channels, any new channels you create or acquire". A the owner's own work channel owned by the same person would fall inside that wording. This is my reading of the rule, not a reported case.
 
 ### Evidence for ten at once
 

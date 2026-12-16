@@ -60,7 +60,7 @@ Author: Competition Analyst. Date: 13 December 2026. Lens: competition only (cro
 - I found no dedicated channel for people who run Indian schools. The nearest are a vendor's series and government training channels (the [NIEPA listing](https://ncsl.niepa.ac.in/state-youtube-channel.php) did not load, so not verified).
 - The parenting half is occupied by host and brand-led channels above 1M; do not enter there.
 - No sign of AI flooding, probably because the audience is narrow. Whether it is too narrow is the demand agent's question.
-- **Concept: "School Kaise Chalta Hai" (Hindi).** Each video works one real operating problem (fee collection, annual data filing, affiliation rules, timetable) through the actual form or circular on screen, with aggregate, anonymised observations from Smart Gurukul's work with schools. No student data.
+- **Concept: "School Kaise Chalta Hai" (Hindi).** Each video works one real operating problem (fee collection, annual data filing, affiliation rules, timetable) through the actual form or circular on screen, with aggregate, anonymised observations from the owner's own work's work with schools. No student data.
 
 ### #21 India in data (room 4, added)
 - One notable incumbent, India in Pixels (825K). I found no second channel and none in a regional language.

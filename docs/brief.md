@@ -7,7 +7,7 @@ Date: 13 December 2026. Owner is based in India (IST).
 - A team of specialised agents doing the work in parallel, checking and critiquing each other.
 - Narration audio will come from the Sarvam AI text-to-speech API (the owner has access). Sarvam is strong in Indian languages, so Hindi and regional-language channels are in scope as well as English.
 - Uploading will happen later through the owner's own signed-in browser. Nobody uploads anything yet.
-- Possible first-hand expertise: the owner works on Smart Gurukul, school software for Indian schools. A niche where that gives real insight deserves a fair look, but it is one candidate, not a requirement.
+- Possible first-hand expertise: the owner works on [owner's field, withheld from the public repo]. A niche where that gives real insight deserves a fair look, but it is one candidate, not a requirement.
 
 ## Facts already checked today (re-verify anything you build on)
 - YouTube Partner Program, ad revenue tier: 1,000 subscribers plus either 4,000 public watch hours in 12 months or 10 million public Shorts views in 90 days.

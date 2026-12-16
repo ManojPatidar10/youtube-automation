@@ -185,7 +185,7 @@ Candidate first topics:
 
 | Slot | No. | Niche | Language | Concept and original input | Sustainable cadence | Why this rank |
 |---|---|---|---|---|---|---|
-| 5 | 10 | School leadership and education system | Hindi | One real school-operations problem per video, worked through the actual form or circular, with the owner's first-hand experience from Smart Gurukul. Aggregate observations only, no student data | Two to three a week | Low policy risk and the only input no competitor has. Held back for the reasons below |
+| 5 | 10 | School leadership and education system | Hindi | One real school-operations problem per video, worked through the actual form or circular, with the owner's first-hand experience from the owner's own work. Aggregate observations only, no student data | Two to three a week | Low policy risk and the only input no competitor has. Held back for the reasons below |
 | 6 | 5 | Science and space | English | One new result per video, explained from the paper itself, with the key figure re-plotted by the team from public data | Four to five a week | Second foreign-rate test. Highest measured RPM band: median $10.22, middle half $2.31 to $19.50 ([AIR](https://air.io/en/air-data-findings/youtube-monetization-statistics-2026)). Launch only if slot 4 shows an English channel can find viewers |
 | 7 | 1 | India explained | One regional language (Marathi proposed by the Competition Analyst); Hindi if the owner cannot review it | One everyday system per video, traced through acts, circulars and annual reports, with one state-specific example | Four to five a week | Demand 4, but it overlaps slots 1 and 2, so it is used as the first regional-language test. Keep to railways, payments, weather and utilities; elections and law are where the AI-persona rule applies |
 | 8 | 19 | Cricket in data | Hindi | One cricket question per video, answered with statistics computed from open ball-by-ball data ([Cricsheet](https://cricsheet.org/)), shown as own charts | Daily while matches are on; three to four a week otherwise | A different audience and an input that is hard to copy. Revenue score 2. No footage, stills, likenesses or league marks. Move it up if a phone number arrives before the next IPL season |
@@ -198,7 +198,7 @@ Candidate first topics:
 - The input is the owner's time. A research team cannot produce first-hand observations and must not imitate them, so it cannot honestly run daily.
 - The rulebook notes that a penalty on any studio channel could reach a channel tied to the owner's business (Part C, point 7).
 
-It moves into the launch four if the owner values leads for Smart Gurukul above ad revenue and can give a few hours a week. The owner should also decide whether it belongs in this portfolio or under Smart Gurukul's own name.
+It moves into the launch four if the owner values leads for the owner's own work above ad revenue and can give a few hours a week. The owner should also decide whether it belongs in this portfolio or under the owner's own work's own name.
 
 ## 4. Scorecard
 
@@ -249,4 +249,4 @@ Demand, room and revenue are each report's own 1 to 5 score. Policy is the Polic
 - **Audience ages and view duration.** No figures for any pick. The watch-hour arithmetic uses the revenue report's 30% to 50% assumption.
 - **Review capacity.** Whether the owner can check 32 to 40 minutes of video a day, and which languages the owner can review.
 - **Dates not checked.** The next IPL season; any new census release.
-- **Smart Gurukul.** Whether aggregate observations can be shared for slot 5.
+- **the owner's own work.** Whether aggregate observations can be shared for slot 5.
