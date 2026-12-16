@@ -303,11 +303,13 @@ def build_sources(ep_dir, channel, episode, title, description, storyboard, alte
     out += fonts_lines(ep_dir)
     music = (storyboard.get("audio") or {}).get("music")
     out.append(f"- Music: {music} (licence NOT RECORDED: add it here before upload)." if music else "- Music: none.")
-    if timings:
+    if silent:
+        out.append("- Narration: none in this render. The audio track is the renderer's silent placeholder.")
+    elif timings and not timings.get("dry_run"):
         out.append(f"- Narration: Sarvam AI text-to-speech, voice `{timings.get('voice')}`, model `{timings.get('model')}`, "
                    f"language `{timings.get('language_code')}` (stock voice, not a clone of any person).")
-    elif silent:
-        out.append("- Narration: none in this render. The audio track is the renderer's silent placeholder.")
+    elif timings:
+        out.append("- Narration: the episode's narration timings are from a --dry-run (silence); real narration not recorded.")
     else:
         out.append("- Narration: no timings file found under the episode's `audio/`; origin of the audio track not recorded.")
     out += ["", "## Altered or synthetic content", "",
