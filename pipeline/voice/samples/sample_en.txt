@@ -1,0 +1,9 @@
+This is a test script for the narration pipeline. It is not meant for publication, and nothing in it is a factual claim. Its only job is to give the voice engine something to read.
+
+A good narration starts long before the microphone, or in our case, before the first request is sent. The writer decides what the viewer should understand by the end. Then the script is shaped into short paragraphs, e.g. one idea per paragraph, so the voice can breathe between them. Does that sound simple? It is, but only on paper.
+
+Consider a few awkward cases. Dr. Rao, an imaginary reviewer, reads draft no. 3 at 9.30 in the morning and marks every sentence that runs too long. A line with a decimal, such as 2.5 minutes, must not be cut in half. A quotation needs care too. "Keep it calm," she writes in the margin. "Slow down." Sentences like these are where a careless splitter breaks.
+
+Once the text is clean, the engine cuts it into pieces that fit inside the limit for a single request. Each piece is sent, the audio comes back, and the clips are joined end to end. Short pauses are added where one piece ends and the next begins. Nothing is trimmed and nothing is rearranged; the order of the script is the order of the sound. What a relief!
+
+Timing comes last. For every sentence the pipeline records when it starts and when it ends, so that captions can appear at the right moment and pictures can change on the beat of the voice. If the numbers do not add up, the run fails loudly instead of quietly producing a video that drifts out of sync. That is the whole idea: plain words, a steady pace, and an honest clock.
